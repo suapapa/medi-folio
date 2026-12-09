@@ -94,10 +94,8 @@ check:
 icon:
 	./scripts/generate-icon.sh
 
-$(APP_ICON): packaging/macos/app-icon.svg
-	./scripts/generate-icon.sh
-
-bundle: build $(APP_ICON)
+bundle: build
+	@test -f "$(APP_ICON)" || (echo "Missing $(APP_ICON); run 'make icon' first." >&2; exit 1)
 	@rm -rf "$(APP_BUNDLE)"
 	@mkdir -p "$(APP_BUNDLE)/Contents/MacOS" "$(APP_BUNDLE)/Contents/Resources"
 	@cp "$(RELEASE_BIN)" "$(APP_BUNDLE)/Contents/MacOS/$(BIN_NAME)"

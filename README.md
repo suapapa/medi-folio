@@ -19,6 +19,30 @@
 - **macOS 앱 아이콘 & 서명/설치 (`Makefile`)**:
   - `packaging/macos/app-icon.svg` -> `AppIcon.icns`, `codesign` + `DMG`/`.app` 패키징 및 `/Applications` 설치 지원.
 
+## 설치 (Homebrew)
+
+Homebrew 6+는 비공식 탭의 Ruby 코드를 평가하기 전에 [tap trust](https://docs.brew.sh/Tap-Trust)가 필요합니다. 한 줄 설치(해당 cask만 신뢰)를 권장합니다.
+
+```sh
+brew install --cask suapapa/tools/medi-folio
+```
+
+탭을 먼저 추가해 설치하는 경우:
+
+```sh
+brew tap suapapa/tools
+brew trust --cask suapapa/tools/medi-folio
+brew install --cask medi-folio
+```
+
+업데이트:
+
+```sh
+brew upgrade --cask suapapa/tools/medi-folio
+```
+
+`v*` 태그를 push하면 GitHub Actions가 DMG를 빌드·공증하고 [`suapapa/homebrew-tools`](https://github.com/suapapa/homebrew-tools)의 `Casks/medi-folio.rb`를 갱신합니다.
+
 ## 실행 및 빌드
 
 ```sh
@@ -42,10 +66,13 @@ cargo run -p claim-app -- --self-test
 
 ```text
 medi-folio/
+├── .github/workflows/release.yml   # Tag `v*` 릴리스 빌드·공증 및 homebrew-tools cask 갱신
 ├── Cargo.toml
 ├── Makefile
-├── packaging/macos/          # app-icon.svg, AppIcon.icns, Info.plist.in, Entitlements.plist
-├── scripts/generate-icon.sh
+├── packaging/macos/                # app-icon.svg, AppIcon.icns, Info.plist.in, Entitlements.plist
+├── scripts/
+│   ├── generate-icon.sh
+│   └── update-homebrew-cask.sh     # suapapa/homebrew-tools Casks/medi-folio.rb 갱신
 ├── crates/
 │   ├── claim-domain/         # 순수 도메인 로직 (KCD, JSON 추출, 날짜/슬러그/정규화, 프롬프트, summary.yaml)
 │   ├── claim-core/           # 로컬 볼트, HEIC/이미지 파이프라인, Keychain, ACP v1, OpenAI Vision, ClaimEngine

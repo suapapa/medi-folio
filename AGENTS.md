@@ -16,10 +16,13 @@ Guidance for coding agents working in **MediFolio** — a pure Rust (`edition = 
 
 ```text
 medi-folio/
+├── .github/workflows/release.yml # Tag `v*` -> signed/notarized DMG release + homebrew-tools cask bump
 ├── Cargo.toml                   # Workspace root (edition 2024; excludes rust/units/*)
 ├── Makefile                     # Dev, check, test, macOS .app/.dmg/.zip build, sign & install
 ├── packaging/macos/             # app-icon.svg, AppIcon.icns, Info.plist.in, Entitlements.plist
-├── scripts/generate-icon.sh     # Renders AppIcon.icns from app-icon.svg via magick + iconutil
+├── scripts/
+│   ├── generate-icon.sh         # Renders AppIcon.icns from app-icon.svg via magick + iconutil
+│   └── update-homebrew-cask.sh  # Updates suapapa/homebrew-tools Casks/medi-folio.rb
 ├── crates/
 │   ├── claim-domain/            # Pure logic: KCD, JSON extract, normalization, prompts, summary.yaml
 │   ├── claim-core/              # Engine: Tokio runtime, local vault, imaging/HEIC, Keychain, ACP/OpenAI

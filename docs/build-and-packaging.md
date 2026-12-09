@@ -25,6 +25,39 @@ Modeled on `../yap/Makefile` (`APP_NAME=MediFolio`, `BIN_NAME=medi-folio`, `BUND
 - `scripts/generate-icon.sh`: Uses `/opt/homebrew/bin/magick` (or `rsvg-convert`) + `/usr/bin/iconutil` to build `packaging/macos/AppIcon.icns`.
 - `crates/claim-app/build.rs`: Injects `MEDI_FOLIO_GIT_VERSION` at build time (git tag or short hash, falling back to `CARGO_PKG_VERSION`).
 
+## GitHub Release & Homebrew Tap
+
+Tag push (`v*`) or manual `release` workflow (`.github/workflows/release.yml`):
+
+1. Build, codesign, package, and notarize on `macos-15` (`arm64`) and `macos-15-intel` (`x86_64`) via `make release VERSION="${VERSION}"`
+2. Create or update the GitHub Release (`gh release create` / `gh release upload --clobber`) with DMG assets
+3. Update [`suapapa/homebrew-tools`](https://github.com/suapapa/homebrew-tools) `Casks/medi-folio.rb` via `scripts/update-homebrew-cask.sh`
+
+Local tap update against a sibling checkout (`../homebrew-tools`):
+
+```sh
+LOCAL_TAP_DIR=../homebrew-tools ./scripts/update-homebrew-cask.sh 0.1.0 dist/MediFolio-0.1.0-arm64.dmg [dist/MediFolio-0.1.0-x86_64.dmg]
+```
+
+Required GitHub Actions repository secrets on `suapapa/medi-folio`:
+
+- `MACOS_SIGN_P12` (base64-encoded Developer ID `.p12`)
+- `MACOS_SIGN_P12_PASSWORD`
+- `MACOS_NOTARY_KEY` (App Store Connect `.p8` key)
+- `MACOS_NOTARY_KEY_ID`
+- `MACOS_NOTARY_ISSUER_ID`
+- `HOMEBREW_TAP_GITHUB_TOKEN` (PAT or fine-grained token with **contents: write** on `suapapa/homebrew-tools`)
+
+Install via Homebrew:
+
+```sh
+brew install --cask suapapa/tools/medi-folio
+# or:
+brew tap suapapa/tools
+brew trust --cask suapapa/tools/medi-folio
+brew install --cask medi-folio
+```
+
 ## Verification Gates
 
 Run all gates before declaring a change complete:
