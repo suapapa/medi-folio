@@ -21,7 +21,7 @@ Modeled on `../yap/Makefile` (`APP_NAME=MediFolio`, `BIN_NAME=medi-folio`, `BUND
 
 ## Packaging & Icon Assets
 
-- `packaging/macos/app-icon.svg`: `1024x1024` fill-only clinical teal squircle + clipboard + cross + verified seal (embedded at compile time by `ClaimAssets` and rendered to `.icns`).
+- `packaging/macos/app-icon.svg`: `1024x1024` fill-only clinical teal squircle + clipboard + cross (embedded at compile time by `ClaimAssets` and rendered to `.icns`).
 - `scripts/generate-icon.sh`: Uses `/opt/homebrew/bin/magick` (or `rsvg-convert`) + `/usr/bin/iconutil` to build `packaging/macos/AppIcon.icns`.
 - `crates/claim-app/build.rs`: Injects `MEDI_FOLIO_GIT_VERSION` at build time (git tag or short hash, falling back to `CARGO_PKG_VERSION`).
 

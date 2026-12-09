@@ -1,3 +1,5 @@
+<img src="packaging/macos/app-icon.svg" alt="MediFolio" width="96" height="96" />
+
 # MediFolio (Rust + GPUI)
 
 병원·약국 서류(진단서, 소견서, 처방전, 진료비 영수증 등) 사진을 정리해 보험 청구 항목(`summary.yaml`)과 제출용 ZIP 아카이브를 생성하는 **로컬 전용 macOS 데스크탑 앱**입니다.

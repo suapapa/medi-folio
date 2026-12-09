@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <!--
-    MediFolio clinical document & verified cross mark.
+    MediFolio clinical document & medical cross mark.
     Pure fill-only geometry (zero fonts, zero clipPath) for identical rendering in GPUI and ICNS.
   -->
   <!-- Outer clinical surgical teal squircle -->
@@ -26,10 +26,4 @@
   <!-- Document summary bars -->
   <rect x="330" y="672" width="364" height="32" rx="16" ry="16" fill="#99F6E4"/>
   <rect x="330" y="734" width="254" height="32" rx="16" ry="16" fill="#CCFBF1"/>
-
-  <!-- Bottom-right verified seal badge -->
-  <circle cx="752" cy="762" r="134" fill="#0B5C55"/>
-  <circle cx="752" cy="752" r="126" fill="#10B981"/>
-  <!-- Crisp checkmark polygon -->
-  <path d="M 692 752 L 734 794 L 818 708 L 842 732 L 734 840 L 668 776 Z" fill="#FFFFFF"/>
 </svg>
