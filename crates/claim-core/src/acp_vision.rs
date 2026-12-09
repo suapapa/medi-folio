@@ -3,6 +3,7 @@
 //! Modeled on `../novelist-app/crates/novelist-protocol/src/acp_bridge.rs`,
 //! strictly read-only (`write_text_file(false)`) and scoped to the active job folder.
 
+use crate::acp_command::{inherited_path_for_child, resolve_acp_command};
 use crate::config::AcpConnectionSettings;
 use crate::error::CoreError;
 use crate::imaging::{VISION_MAX_SIDE, VISION_QUALITY, image_to_jpeg_bytes};
@@ -180,8 +181,18 @@ where
             "ACP 실행 명령어가 비어 있습니다. AI 설정에서 에이전트 명령어를 지정하세요.".into(),
         ));
     }
-    let mut cfg = AcpAgentConfig::new(cmd).args(settings.args.iter().cloned());
-    cfg = cfg.envs(settings.env.iter().map(|(k, v)| (k.clone(), v.clone())));
+    let path_override = settings.env.get("PATH").map(String::as_str);
+    let resolved = resolve_acp_command(cmd, path_override)?;
+    let mut env_pairs: Vec<(String, String)> = settings
+        .env
+        .iter()
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect();
+    if let Some(path) = inherited_path_for_child(path_override) {
+        env_pairs.push(("PATH".to_string(), path));
+    }
+    let mut cfg = AcpAgentConfig::new(resolved).args(settings.args.iter().cloned());
+    cfg = cfg.envs(env_pairs);
     let mut agent = AcpAgent::new(cfg);
     if let Some(cb) = log_cb {
         agent = agent.with_debug(move |line, dir| {
@@ -675,6 +686,36 @@ mod tests {
         );
         assert!(read_guarded_file(&job_dir, &secret, None, None).is_err());
         assert!(read_guarded_file(&job_dir, Path::new("../outside.txt"), None, None).is_err());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn build_acp_agent_resolves_bare_command_from_path() {
+        let dir = std::env::temp_dir().join(format!(
+            "medi-folio-acp-agent-{}",
+            uuid::Uuid::new_v4().simple()
+        ));
+        fs::create_dir_all(&dir).unwrap();
+        let bin = dir.join("medi-folio-acp-fake");
+        fs::write(&bin, "#!/bin/sh\nexit 0\n").unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mut perms = fs::metadata(&bin).unwrap().permissions();
+            perms.set_mode(0o755);
+            fs::set_permissions(&bin, perms).unwrap();
+        }
+
+        let mut settings = AcpConnectionSettings {
+            command: "medi-folio-acp-fake".into(),
+            ..Default::default()
+        };
+        settings.env.insert(
+            "PATH".into(),
+            dir.to_str().expect("temp dir is utf-8").to_string(),
+        );
+        let agent = build_acp_agent::<fn(String)>(&settings, None).unwrap();
+        assert_eq!(agent.config().command(), bin.as_path());
         let _ = fs::remove_dir_all(&dir);
     }
 }

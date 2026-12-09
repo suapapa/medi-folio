@@ -1,6 +1,7 @@
 //! Core engine for `medi-folio`: local vault storage, image pipeline,
 //! macOS Keychain credentials, ACP v1 vision bridge, and OpenAI-compatible vision client.
 
+mod acp_command;
 pub mod acp_vision;
 pub mod config;
 pub mod credentials;

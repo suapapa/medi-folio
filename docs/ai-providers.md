@@ -10,6 +10,7 @@
   - `Codex`: `npx -y @zed-industries/codex-acp@latest`
   - `GeminiCli`: `npx -y -- @google/gemini-cli@latest --experimental-acp`
   - `Custom`: user-specified command, shell-parsed arguments (`shell-words`), and `KEY=VALUE` env map.
+- **Command lookup** (`acp_command.rs`): A bare name (`npx`, `claude`) is resolved on `PATH` and spawned by absolute path. `std::process::Command` would otherwise search only the parent process `PATH` and ignore a `PATH` set on the child. When the ACP env map sets `PATH`, that value is the search list (leading `~` is expanded). Otherwise the process `PATH`, macOS `path_helper`, and the login shell `PATH` are merged, so a Dock-launched app can run the same commands as Terminal. Paths that already contain `/` are used as given. The merged list is also passed to the agent as `PATH` when the ACP environment does not set one.
 - **Handshake & Model Discovery**:
   - `test_acp_handshake` runs `InitializeRequest::new(ProtocolVersion::V1)` (20s timeout), reads `agent_capabilities.prompt_capabilities.image`, and probes `session/new`.
   - `extract_session_models` supports both ACP v1 `configOptions` (`category == "model"` or `id == "model"`, `Ungrouped` and `Grouped`) and legacy `models: { currentModelId, availableModels }`.

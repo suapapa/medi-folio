@@ -421,6 +421,10 @@ pub fn render_ai_settings(
                                         .child(Input::new(&inputs.acp_timeout)),
                                 ),
                         )
+                        .child(muted_label(
+                            "PATH에 있는 명령은 이름만 적어도 됩니다. 환경변수에 PATH를 적으면 그 경로에서 찾습니다.",
+                            &theme,
+                        ))
                         .child(
                             v_flex()
                                 .gap_1()
