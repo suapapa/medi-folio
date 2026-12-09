@@ -1,0 +1,452 @@
+{"fn": "resolve_disease_code", "args": ["  padded  "], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["key_name-1"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [".leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [".leadingns:key.path"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["src/a/b.tsa..b"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["Hello World"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["trailing."], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ünïcödé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["日本語のテキスト"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a:b:c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["﻿bom"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["éabc"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["hello"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["straße"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.b.c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["İstanbul"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["é"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["日本語のテキストé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["./x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀b😀c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["tab\tseparated"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["日本語のテキストHELLO"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["abc:"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["abc"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀b😀cé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [""], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ns:key.path"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀b😀ckey_name-1"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["{name} has {count} itemsa.b.c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["HELLO😀"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["line1\nline2"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["trailing.é"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["tab\tseparateda"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["İstanbulhello"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["hello world"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["日本語のテキストline1\nline2"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ΣΊΣΥΦΟΣa😀b😀c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["Hello WorldHELLO"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["日本語のテキストhello world"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a:b:c日本語のテキスト"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["key_name-1a:b:c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀straße"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["hello worldİstanbul"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["éé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["src/a/b.ts"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.b.chello"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["key_name-1ab"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["{name} has {count} items./x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["straße{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["atab\tseparated"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["key_name-1hello world"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["HELLO"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["﻿bom{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a..b"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ab"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["İstanbultrailing."], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["日本語のテキストa😀b😀c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["line1\nline2a..b"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["key_name-1abc"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["İstanbula:b:c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ünïcödéHELLO"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["İstanbulab"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["éa..b"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":line1\nline2"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["line1\nline2.leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["aa.b.c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["emoji 👍🏽 mixİstanbul"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["abstraße"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ns:key.pathhello world"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["src/a/b.ts日本語のテキスト"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["helloé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ünïcödé  padded  "], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["line1\nline2😀"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":a"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀./x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀b😀c日本語のテキスト"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["abcsrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀hello world"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":  padded  "], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["hello worldkey_name-1"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["./x/**/*.jsonhello"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["straßeé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [".leading{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["日本語のテキストa.b.c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["src/a/b.tsns:key.path"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [".leadinga"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["é﻿bom"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a:b:cline1\nline2"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["tab\tseparatedtrailing."], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a..bhello world"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["﻿bomhello world"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [".leadingabc"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["./x/**/*.json  padded  "], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["  padded  hello"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["emoji 👍🏽 mix{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["  padded  ünïcödé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["HELLO./x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["./x/**/*.json.leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ahello"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ns:key.pathtrailing."], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["tab\tseparatedabc"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ünïcödé日本語のテキスト"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["HELLO.leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["./x/**/*.jsona..b"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["İstanbul.leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["﻿bomkey_name-1"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀key_name-1"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a..bünïcödé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["line1\nline2ns:key.path"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ünïcödé😀"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a:b:chello world"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a:b:ctab\tseparated"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":./x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ΣΊΣΥΦΟΣtrailing."], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀Hello World"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["İstanbulstraße"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["  padded  HELLO"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀b😀c./x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀a😀b😀c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["aΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀b😀cstraße"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":😀"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["line1\nline2{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["key_name-1trailing."], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["hello worldé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["hello worldHello World"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["HELLOa..b"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.b.csrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ΣΊΣΥΦΟΣtab\tseparated"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["  padded  Hello World"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["  padded  .leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":ns:key.path"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["./x/**/*.jsontrailing."], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["HELLO{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["﻿bomhello"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["src/a/b.tsline1\nline2"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀b😀ca"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["aline1\nline2"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["absrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["  padded  ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.b.cabc"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["aİstanbul"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ahello world"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["HELLOtrailing."], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ns:key.path{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":HELLO"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["line1\nline2line1\nline2"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀  padded  "], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀﻿bom"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["İstanbulkey_name-1"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["😀a..b"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ab.leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["abckey_name-1"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["src/a/b.tsstraße"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [".leading😀"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["{name} has {count} items:"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["trailing.trailing."], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["Hello Worldtab\tseparated"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["﻿bomΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ünïcödéa😀b😀c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ns:key.path.leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["emoji 👍🏽 mixünïcödé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["﻿bomé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ünïcödéemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ΣΊΣΥΦΟΣa.b.c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.b.c./x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.b.c.leading"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.b.c:"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ΣΊΣΥΦΟΣ{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀b😀cünïcödé"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.b.ca"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ΣΊΣΥΦΟΣhello"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["İstanbulHELLO"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["straßeİstanbul"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["key_name-1a.b.c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a.b.ca😀b😀c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["tab\tseparatedHello World"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ns:key.path﻿bom"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["é./x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [":a😀b😀c"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["Hello Worldsrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["abcİstanbul"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["éHELLO"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["aHELLO"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["src/a/b.tsabc"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a:b:cİstanbul"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["trailing.src/a/b.ts"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["héllo wörld"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["👍🏽 thumbs"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["日本語"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ılık ırmak"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["👨‍👩‍👧 family"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a b"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a😀b"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a²b x½ y①"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["aⅠb Ⅻ"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a𐐀b 𝐀bc"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["कि ٣٤"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["Iı İi"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["K K k"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ſ s S"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["x‍y 👨‍👩‍👧"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["a b c　d"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["١٢٣ ٤٥"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["𝟘𝟙 ²³"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["snake_case foo-bar o'neil"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ǅungla Ǆ"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["one\r\ntwo threefour"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["café café"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": ["ΣΑΣ σας ς"], "ok": null, "post": true}
+{"fn": "format_diagnosis", "args": [{"$undefined": true}], "ok": null, "post": true}
+{"fn": "format_diagnosis", "args": [":"], "ok": ":", "post": true}
+{"fn": "format_diagnosis", "args": ["line1\nline2"], "ok": "line1\nline2", "post": true}
+{"fn": "format_diagnosis", "args": ["é"], "ok": "é", "post": true}
+{"fn": "format_diagnosis", "args": ["straße"], "ok": "straße", "post": true}
+{"fn": "format_diagnosis", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "format_diagnosis", "args": ["emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": [""], "ok": "", "post": true}
+{"fn": "format_diagnosis", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparated"], "ok": "tab\tseparated", "post": true}
+{"fn": "format_diagnosis", "args": ["  padded  "], "ok": "padded", "post": true}
+{"fn": "format_diagnosis", "args": ["a:b:c"], "ok": "a:b:c", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödéhello"], "ok": "ünïcödéhello", "post": true}
+{"fn": "format_diagnosis", "args": ["HELLO"], "ok": "HELLO", "post": true}
+{"fn": "format_diagnosis", "args": ["a:b:cünïcödé"], "ok": "a:b:cünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "format_diagnosis", "args": ["abc"], "ok": "abc", "post": true}
+{"fn": "format_diagnosis", "args": ["a😀b😀c"], "ok": "a😀b😀c", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparatedhello"], "ok": "tab\tseparatedhello", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödé./x/**/*.json"], "ok": "ünïcödé./x/**/*.json", "post": true}
+{"fn": "format_diagnosis", "args": ["hello world"], "ok": "hello world", "post": true}
+{"fn": "format_diagnosis", "args": ["hello"], "ok": "hello", "post": true}
+{"fn": "format_diagnosis", "args": ["src/a/b.ts"], "ok": "src/a/b.ts", "post": true}
+{"fn": "format_diagnosis", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "format_diagnosis", "args": ["a..b"], "ok": "a..b", "post": true}
+{"fn": "format_diagnosis", "args": ["a"], "ok": "a", "post": true}
+{"fn": "format_diagnosis", "args": ["  padded    padded  "], "ok": "padded    padded", "post": true}
+{"fn": "format_diagnosis", "args": ["Hello World"], "ok": "Hello World", "post": true}
+{"fn": "format_diagnosis", "args": ["src/a/b.tsHELLO"], "ok": "src/a/b.tsHELLO", "post": true}
+{"fn": "format_diagnosis", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "format_diagnosis", "args": ["abctab\tseparated"], "ok": "abctab\tseparated", "post": true}
+{"fn": "format_diagnosis", "args": ["İstanbulHello World"], "ok": "İstanbulHello World", "post": true}
+{"fn": "format_diagnosis", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true}
+{"fn": "format_diagnosis", "args": ["İstanbul"], "ok": "İstanbul", "post": true}
+{"fn": "format_diagnosis", "args": ["./x/**/*.json"], "ok": "./x/**/*.json", "post": true}
+{"fn": "format_diagnosis", "args": [".leading"], "ok": ".leading", "post": true}
+{"fn": "format_diagnosis", "args": ["a:b:cline1\nline2"], "ok": "a:b:cline1\nline2", "post": true}
+{"fn": "format_diagnosis", "args": ["a.b.c"], "ok": "a.b.c", "post": true}
+{"fn": "format_diagnosis", "args": ["😀"], "ok": "😀", "post": true}
+{"fn": "format_diagnosis", "args": ["a.b.cemoji 👍🏽 mix"], "ok": "a.b.cemoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": ["./x/**/*.jsonHELLO"], "ok": "./x/**/*.jsonHELLO", "post": true}
+{"fn": "format_diagnosis", "args": ["a..bstraße"], "ok": "a..bstraße", "post": true}
+{"fn": "format_diagnosis", "args": ["helloünïcödé"], "ok": "helloünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["  padded  ünïcödé"], "ok": "padded  ünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["é.leading"], "ok": "é.leading", "post": true}
+{"fn": "format_diagnosis", "args": ["Hello Worlda.b.c"], "ok": "Hello Worlda.b.c", "post": true}
+{"fn": "format_diagnosis", "args": ["aba"], "ok": "aba", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödéΣΊΣΥΦΟΣ"], "ok": "ünïcödéΣΊΣΥΦΟΣ", "post": true}
+{"fn": "format_diagnosis", "args": ["ns:key.path"], "ok": "ns:key.path", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödé"], "ok": "ünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["a:b:cemoji 👍🏽 mix"], "ok": "a:b:cemoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": ["trailing.﻿bom"], "ok": "trailing.﻿bom", "post": true}
+{"fn": "format_diagnosis", "args": [":abc"], "ok": ":abc", "post": true}
+{"fn": "format_diagnosis", "args": ["trailing."], "ok": "trailing.", "post": true}
+{"fn": "format_diagnosis", "args": ["{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": "{name} has {count} itemsΣΊΣΥΦΟΣ", "post": true}
+{"fn": "format_diagnosis", "args": ["日本語のテキストtrailing."], "ok": "日本語のテキストtrailing.", "post": true}
+{"fn": "format_diagnosis", "args": ["emoji 👍🏽 mixsrc/a/b.ts"], "ok": "emoji 👍🏽 mixsrc/a/b.ts", "post": true}
+{"fn": "format_diagnosis", "args": ["key_name-1ab"], "ok": "key_name-1ab", "post": true}
+{"fn": "format_diagnosis", "args": ["hello worldkey_name-1"], "ok": "hello worldkey_name-1", "post": true}
+{"fn": "format_diagnosis", "args": ["aé"], "ok": "aé", "post": true}
+{"fn": "format_diagnosis", "args": ["éünïcödé"], "ok": "éünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["abctrailing."], "ok": "abctrailing.", "post": true}
+{"fn": "format_diagnosis", "args": ["a😀b😀cünïcödé"], "ok": "a😀b😀cünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["helloa.b.c"], "ok": "helloa.b.c", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparated😀"], "ok": "tab\tseparated😀", "post": true}
+{"fn": "format_diagnosis", "args": ["asrc/a/b.ts"], "ok": "asrc/a/b.ts", "post": true}
+{"fn": "format_diagnosis", "args": ["abcsrc/a/b.ts"], "ok": "abcsrc/a/b.ts", "post": true}
+{"fn": "format_diagnosis", "args": ["😀a"], "ok": "😀a", "post": true}
+{"fn": "format_diagnosis", "args": ["éabc"], "ok": "éabc", "post": true}
+{"fn": "format_diagnosis", "args": ["hello worlda:b:c"], "ok": "hello worlda:b:c", "post": true}
+{"fn": "format_diagnosis", "args": ["HELLO./x/**/*.json"], "ok": "HELLO./x/**/*.json", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparateda"], "ok": "tab\tseparateda", "post": true}
+{"fn": "format_diagnosis", "args": ["line1\nline2emoji 👍🏽 mix"], "ok": "line1\nline2emoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": ["ns:key.path./x/**/*.json"], "ok": "ns:key.path./x/**/*.json", "post": true}
+{"fn": "format_diagnosis", "args": ["a.b.cab"], "ok": "a.b.cab", "post": true}
+{"fn": "format_diagnosis", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": "a..bΣΊΣΥΦΟΣ", "post": true}
+{"fn": "format_diagnosis", "args": ["./x/**/*.jsontrailing."], "ok": "./x/**/*.jsontrailing.", "post": true}
+{"fn": "format_diagnosis", "args": [":😀"], "ok": ":😀", "post": true}
+{"fn": "format_diagnosis", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "ok": "日本語のテキストΣΊΣΥΦΟΣ", "post": true}
+{"fn": "format_diagnosis", "args": ["./x/**/*.jsonabc"], "ok": "./x/**/*.jsonabc", "post": true}
+{"fn": "format_diagnosis", "args": ["﻿boma:b:c"], "ok": "﻿boma:b:c", "post": true}
+{"fn": "format_diagnosis", "args": [".leadingemoji 👍🏽 mix"], "ok": ".leadingemoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": [".leading:"], "ok": ".leading:", "post": true}
+{"fn": "format_diagnosis", "args": ["a.b.c./x/**/*.json"], "ok": "a.b.c./x/**/*.json", "post": true}
+{"fn": "format_diagnosis", "args": ["{name} has {count} itemstab\tseparated"], "ok": "{name} has {count} itemstab\tseparated", "post": true}
+{"fn": "format_diagnosis", "args": ["key_name-1tab\tseparated"], "ok": "key_name-1tab\tseparated", "post": true}
+{"fn": "format_diagnosis", "args": ["a😀b😀cHello World"], "ok": "a😀b😀cHello World", "post": true}
+{"fn": "format_diagnosis", "args": ["HELLOemoji 👍🏽 mix"], "ok": "HELLOemoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": ["İstanbulhello world"], "ok": "İstanbulhello world", "post": true}
+{"fn": "format_diagnosis", "args": ["éa😀b😀c"], "ok": "éa😀b😀c", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparated:"], "ok": "tab\tseparated:", "post": true}
+{"fn": "format_diagnosis", "args": ["ns:key.pathİstanbul"], "ok": "ns:key.pathİstanbul", "post": true}
+{"fn": "format_diagnosis", "args": ["日本語のテキストa😀b😀c"], "ok": "日本語のテキストa😀b😀c", "post": true}
+{"fn": "format_diagnosis", "args": ["straße./x/**/*.json"], "ok": "straße./x/**/*.json", "post": true}
+{"fn": "format_diagnosis", "args": ["İstanbulstraße"], "ok": "İstanbulstraße", "post": true}
+{"fn": "format_diagnosis", "args": ["日本語のテキストtab\tseparated"], "ok": "日本語のテキストtab\tseparated", "post": true}
+{"fn": "format_diagnosis", "args": ["HELLOhello world"], "ok": "HELLOhello world", "post": true}
+{"fn": "format_diagnosis", "args": ["key_name-1./x/**/*.json"], "ok": "key_name-1./x/**/*.json", "post": true}
+{"fn": "format_diagnosis", "args": ["emoji 👍🏽 mixns:key.path"], "ok": "emoji 👍🏽 mixns:key.path", "post": true}
+{"fn": "format_diagnosis", "args": ["  padded  ﻿bom"], "ok": "padded  ﻿bom", "post": true}
+{"fn": "format_diagnosis", "args": [".leading.leading"], "ok": ".leading.leading", "post": true}
+{"fn": "format_diagnosis", "args": ["😀key_name-1"], "ok": "😀key_name-1", "post": true}
+{"fn": "format_diagnosis", "args": ["a:b:csrc/a/b.ts"], "ok": "a:b:csrc/a/b.ts", "post": true}
+{"fn": "format_diagnosis", "args": ["src/a/b.tsa😀b😀c"], "ok": "src/a/b.tsa😀b😀c", "post": true}
+{"fn": "format_diagnosis", "args": ["hello world﻿bom"], "ok": "hello world﻿bom", "post": true}
+{"fn": "format_diagnosis", "args": ["Hello Worlda..b"], "ok": "Hello Worlda..b", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparatedabc"], "ok": "tab\tseparatedabc", "post": true}
+{"fn": "format_diagnosis", "args": ["a..b.leading"], "ok": "a..b.leading", "post": true}
+{"fn": "format_diagnosis", "args": ["ΣΊΣΥΦΟΣ😀"], "ok": "ΣΊΣΥΦΟΣ😀", "post": true}
+{"fn": "format_diagnosis", "args": ["emoji 👍🏽 mixa:b:c"], "ok": "emoji 👍🏽 mixa:b:c", "post": true}
+{"fn": "format_diagnosis", "args": ["  padded  hello world"], "ok": "padded  hello world", "post": true}
+{"fn": "format_diagnosis", "args": ["İstanbulline1\nline2"], "ok": "İstanbulline1\nline2", "post": true}
+{"fn": "format_diagnosis", "args": ["a.b.c  padded  "], "ok": "a.b.c  padded", "post": true}
+{"fn": "format_diagnosis", "args": ["straße:"], "ok": "straße:", "post": true}
+{"fn": "format_diagnosis", "args": [":tab\tseparated"], "ok": ":tab\tseparated", "post": true}
+{"fn": "format_diagnosis", "args": ["atab\tseparated"], "ok": "atab\tseparated", "post": true}
+{"fn": "format_diagnosis", "args": ["aünïcödé"], "ok": "aünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["line1\nline2a.b.c"], "ok": "line1\nline2a.b.c", "post": true}
+{"fn": "format_diagnosis", "args": ["trailing.ab"], "ok": "trailing.ab", "post": true}
+{"fn": "format_diagnosis", "args": ["  padded  HELLO"], "ok": "padded  HELLO", "post": true}
+{"fn": "format_diagnosis", "args": ["key_name-1ns:key.path"], "ok": "key_name-1ns:key.path", "post": true}
+{"fn": "format_diagnosis", "args": ["éa"], "ok": "éa", "post": true}
+{"fn": "format_diagnosis", "args": [".leadinga.b.c"], "ok": ".leadinga.b.c", "post": true}
+{"fn": "format_diagnosis", "args": ["a:b:chello"], "ok": "a:b:chello", "post": true}
+{"fn": "format_diagnosis", "args": ["{name} has {count} itemsa.b.c"], "ok": "{name} has {count} itemsa.b.c", "post": true}
+{"fn": "format_diagnosis", "args": ["hello world😀"], "ok": "hello world😀", "post": true}
+{"fn": "format_diagnosis", "args": ["hello world:"], "ok": "hello world:", "post": true}
+{"fn": "format_diagnosis", "args": ["aemoji 👍🏽 mix"], "ok": "aemoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": ["./x/**/*.jsonns:key.path"], "ok": "./x/**/*.jsonns:key.path", "post": true}
+{"fn": "format_diagnosis", "args": ["a..bHELLO"], "ok": "a..bHELLO", "post": true}
+{"fn": "format_diagnosis", "args": ["./x/**/*.jsonhello world"], "ok": "./x/**/*.jsonhello world", "post": true}
+{"fn": "format_diagnosis", "args": ["{name} has {count} itemsünïcödé"], "ok": "{name} has {count} itemsünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["😀src/a/b.ts"], "ok": "😀src/a/b.ts", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödé😀"], "ok": "ünïcödé😀", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödéabc"], "ok": "ünïcödéabc", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparatedemoji 👍🏽 mix"], "ok": "tab\tseparatedemoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": ["ΣΊΣΥΦΟΣa:b:c"], "ok": "ΣΊΣΥΦΟΣa:b:c", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparatedé"], "ok": "tab\tseparatedé", "post": true}
+{"fn": "format_diagnosis", "args": ["{name} has {count} itemsHello World"], "ok": "{name} has {count} itemsHello World", "post": true}
+{"fn": "format_diagnosis", "args": ["a😀b😀cline1\nline2"], "ok": "a😀b😀cline1\nline2", "post": true}
+{"fn": "format_diagnosis", "args": ["trailing.é"], "ok": "trailing.é", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparated{name} has {count} items"], "ok": "tab\tseparated{name} has {count} items", "post": true}
+{"fn": "format_diagnosis", "args": ["Hello World😀"], "ok": "Hello World😀", "post": true}
+{"fn": "format_diagnosis", "args": ["a..b./x/**/*.json"], "ok": "a..b./x/**/*.json", "post": true}
+{"fn": "format_diagnosis", "args": ["key_name-1straße"], "ok": "key_name-1straße", "post": true}
+{"fn": "format_diagnosis", "args": ["  padded  key_name-1"], "ok": "padded  key_name-1", "post": true}
+{"fn": "format_diagnosis", "args": ["helloa😀b😀c"], "ok": "helloa😀b😀c", "post": true}
+{"fn": "format_diagnosis", "args": ["src/a/b.ts日本語のテキスト"], "ok": "src/a/b.ts日本語のテキスト", "post": true}
+{"fn": "format_diagnosis", "args": ["line1\nline2  padded  "], "ok": "line1\nline2  padded", "post": true}
+{"fn": "format_diagnosis", "args": ["line1\nline2ΣΊΣΥΦΟΣ"], "ok": "line1\nline2ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "format_diagnosis", "args": ["src/a/b.ts.leading"], "ok": "src/a/b.ts.leading", "post": true}
+{"fn": "format_diagnosis", "args": ["a:b:cab"], "ok": "a:b:cab", "post": true}
+{"fn": "format_diagnosis", "args": ["a..ba😀b😀c"], "ok": "a..ba😀b😀c", "post": true}
+{"fn": "format_diagnosis", "args": ["Hello Worldstraße"], "ok": "Hello Worldstraße", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödé日本語のテキスト"], "ok": "ünïcödé日本語のテキスト", "post": true}
+{"fn": "format_diagnosis", "args": ["😀İstanbul"], "ok": "😀İstanbul", "post": true}
+{"fn": "format_diagnosis", "args": ["ΣΊΣΥΦΟΣns:key.path"], "ok": "ΣΊΣΥΦΟΣns:key.path", "post": true}
+{"fn": "format_diagnosis", "args": ["emoji 👍🏽 mix  padded  "], "ok": "emoji 👍🏽 mix  padded", "post": true}
+{"fn": "format_diagnosis", "args": ["a:b:ca😀b😀c"], "ok": "a:b:ca😀b😀c", "post": true}
+{"fn": "format_diagnosis", "args": ["a.b.ctab\tseparated"], "ok": "a.b.ctab\tseparated", "post": true}
+{"fn": "format_diagnosis", "args": ["ΣΊΣΥΦΟΣünïcödé"], "ok": "ΣΊΣΥΦΟΣünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparatedtrailing."], "ok": "tab\tseparatedtrailing.", "post": true}
+{"fn": "format_diagnosis", "args": [":ab"], "ok": ":ab", "post": true}
+{"fn": "format_diagnosis", "args": ["ΣΊΣΥΦΟΣstraße"], "ok": "ΣΊΣΥΦΟΣstraße", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödé﻿bom"], "ok": "ünïcödé﻿bom", "post": true}
+{"fn": "format_diagnosis", "args": ["tab\tseparateda😀b😀c"], "ok": "tab\tseparateda😀b😀c", "post": true}
+{"fn": "format_diagnosis", "args": ["a日本語のテキスト"], "ok": "a日本語のテキスト", "post": true}
+{"fn": "format_diagnosis", "args": ["a..bemoji 👍🏽 mix"], "ok": "a..bemoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": ["a:b:cns:key.path"], "ok": "a:b:cns:key.path", "post": true}
+{"fn": "format_diagnosis", "args": ["helloab"], "ok": "helloab", "post": true}
+{"fn": "format_diagnosis", "args": ["a..bünïcödé"], "ok": "a..bünïcödé", "post": true}
+{"fn": "format_diagnosis", "args": ["日本語のテキスト  padded  "], "ok": "日本語のテキスト  padded", "post": true}
+{"fn": "format_diagnosis", "args": ["key_name-1:"], "ok": "key_name-1:", "post": true}
+{"fn": "format_diagnosis", "args": ["日本語のテキストsrc/a/b.ts"], "ok": "日本語のテキストsrc/a/b.ts", "post": true}
+{"fn": "format_diagnosis", "args": ["hellons:key.path"], "ok": "hellons:key.path", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödé.leading"], "ok": "ünïcödé.leading", "post": true}
+{"fn": "format_diagnosis", "args": ["src/a/b.tskey_name-1"], "ok": "src/a/b.tskey_name-1", "post": true}
+{"fn": "format_diagnosis", "args": ["﻿bomİstanbul"], "ok": "﻿bomİstanbul", "post": true}
+{"fn": "format_diagnosis", "args": ["straßeΣΊΣΥΦΟΣ"], "ok": "straßeΣΊΣΥΦΟΣ", "post": true}
+{"fn": "format_diagnosis", "args": ["a😀b😀cemoji 👍🏽 mix"], "ok": "a😀b😀cemoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": ["ünïcödéemoji 👍🏽 mix"], "ok": "ünïcödéemoji 👍🏽 mix", "post": true}
+{"fn": "format_diagnosis", "args": ["{name} has {count} items{name} has {count} items"], "ok": "{name} has {count} items{name} has {count} items", "post": true}
+{"fn": "format_diagnosis", "args": ["./x/**/*.jsonİstanbul"], "ok": "./x/**/*.jsonİstanbul", "post": true}
+{"fn": "format_diagnosis", "args": ["src/a/b.tsa.b.c"], "ok": "src/a/b.tsa.b.c", "post": true}
+{"fn": "format_diagnosis", "args": ["helloHELLO"], "ok": "helloHELLO", "post": true}
+{"fn": "format_diagnosis", "args": ["a.b.ca..b"], "ok": "a.b.ca..b", "post": true}
+{"fn": "format_diagnosis", "args": ["a..bİstanbul"], "ok": "a..bİstanbul", "post": true}
+{"fn": "format_diagnosis", "args": ["./x/**/*.jsonΣΊΣΥΦΟΣ"], "ok": "./x/**/*.jsonΣΊΣΥΦΟΣ", "post": true}
+{"fn": "format_diagnosis", "args": ["aa"], "ok": "aa", "post": true}
+{"fn": "format_diagnosis", "args": ["a😀b😀cabc"], "ok": "a😀b😀cabc", "post": true}
+{"fn": "format_diagnosis", "args": ["ab日本語のテキスト"], "ok": "ab日本語のテキスト", "post": true}
+{"fn": "format_diagnosis", "args": ["a.b.cHELLO"], "ok": "a.b.cHELLO", "post": true}
+{"fn": "format_diagnosis", "args": ["emoji 👍🏽 mix﻿bom"], "ok": "emoji 👍🏽 mix﻿bom", "post": true}
+{"fn": "format_diagnosis", "args": ["abé"], "ok": "abé", "post": true}
+{"fn": "format_diagnosis", "args": ["ns:key.pathabc"], "ok": "ns:key.pathabc", "post": true}
+{"fn": "format_diagnosis", "args": ["a.b.ctrailing."], "ok": "a.b.ctrailing.", "post": true}
+{"fn": "format_diagnosis", "args": ["a..bab"], "ok": "a..bab", "post": true}
+{"fn": "format_diagnosis", "args": ["éa.b.c"], "ok": "éa.b.c", "post": true}
+{"fn": "format_diagnosis", "args": ["a..b  padded  "], "ok": "a..b  padded", "post": true}
+{"fn": "format_diagnosis", "args": ["ns:key.pathhello world"], "ok": "ns:key.pathhello world", "post": true}
+{"fn": "format_diagnosis", "args": ["héllo wörld"], "ok": "héllo wörld", "post": true}
+{"fn": "format_diagnosis", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true}
+{"fn": "format_diagnosis", "args": ["日本語"], "ok": "日本語", "post": true}
+{"fn": "format_diagnosis", "args": ["ılık ırmak"], "ok": "ılık ırmak", "post": true}
+{"fn": "format_diagnosis", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true}
+{"fn": "format_diagnosis", "args": ["a b"], "ok": "a b", "post": true}
+{"fn": "format_diagnosis", "args": ["a😀b"], "ok": "a😀b", "post": true}
+{"fn": "format_diagnosis", "args": ["a²b x½ y①"], "ok": "a²b x½ y①", "post": true}
+{"fn": "format_diagnosis", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true}
+{"fn": "format_diagnosis", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true}
+{"fn": "format_diagnosis", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
+{"fn": "resolve_disease_code", "args": ["H368"], "ok": "기타 망막장애", "post": true}
+{"fn": "resolve_disease_code", "args": ["H400"], "ok": "녹내장의증", "post": true}
+{"fn": "resolve_disease_code", "args": ["H40.0"], "ok": "녹내장의증", "post": true}
+{"fn": "resolve_disease_code", "args": ["j209"], "ok": "급성 기관지염", "post": true}
+{"fn": "resolve_disease_code", "args": ["S335"], "ok": "요추의 염좌 및 긴장(요추 염좌)", "post": true}
+{"fn": "resolve_disease_code", "args": [" S33.5 "], "ok": "요추의 염좌 및 긴장(요추 염좌)", "post": true}
+{"fn": "resolve_disease_code", "args": ["M519"], "ok": "기타 추간판 장애(허리 디스크)", "post": true}
+{"fn": "resolve_disease_code", "args": ["Z999"], "ok": null, "post": true}
+{"fn": "resolve_disease_code", "args": [""], "ok": null, "post": true}
+{"fn": "format_diagnosis", "args": ["H368, H400"], "ok": "H368(기타 망막장애), H400(녹내장의증)", "post": true}
+{"fn": "format_diagnosis", "args": ["H368"], "ok": "H368(기타 망막장애)", "post": true}
+{"fn": "format_diagnosis", "args": ["요추 염좌"], "ok": "요추 염좌", "post": true}
+{"fn": "format_diagnosis", "args": ["요추 염좌 (S33.5)"], "ok": "요추 염좌 (S33.5)", "post": true}
+{"fn": "format_diagnosis", "args": ["H368(기타 망막장애), H400(녹내장의증)"], "ok": "H368(기타 망막장애), H400(녹내장의증)", "post": true}
+{"fn": "format_diagnosis", "args": ["H36.8, S33.5, Z99"], "ok": "H36.8(기타 망막장애), S33.5(요추의 염좌 및 긴장(요추 염좌)), Z99", "post": true}
+{"fn": "format_diagnosis", "args": ["H368[기타], J209 급성"], "ok": "H368[기타], J209 급성", "post": true}
+{"fn": "format_diagnosis", "args": [null], "ok": null, "post": true}
+{"fn": "format_diagnosis", "args": [""], "ok": "", "post": true}

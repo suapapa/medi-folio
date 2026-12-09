@@ -1,0 +1,18 @@
+{"fn": "resolve_disease_code", "args": ["H368"]}
+{"fn": "resolve_disease_code", "args": ["H400"]}
+{"fn": "resolve_disease_code", "args": ["H40.0"]}
+{"fn": "resolve_disease_code", "args": ["j209"]}
+{"fn": "resolve_disease_code", "args": ["S335"]}
+{"fn": "resolve_disease_code", "args": [" S33.5 "]}
+{"fn": "resolve_disease_code", "args": ["M519"]}
+{"fn": "resolve_disease_code", "args": ["Z999"]}
+{"fn": "resolve_disease_code", "args": [""]}
+{"fn": "format_diagnosis", "args": ["H368, H400"]}
+{"fn": "format_diagnosis", "args": ["H368"]}
+{"fn": "format_diagnosis", "args": ["요추 염좌"]}
+{"fn": "format_diagnosis", "args": ["요추 염좌 (S33.5)"]}
+{"fn": "format_diagnosis", "args": ["H368(기타 망막장애), H400(녹내장의증)"]}
+{"fn": "format_diagnosis", "args": ["H36.8, S33.5, Z99"]}
+{"fn": "format_diagnosis", "args": ["H368[기타], J209 급성"]}
+{"fn": "format_diagnosis", "args": [null]}
+{"fn": "format_diagnosis", "args": [""]}

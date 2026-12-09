@@ -1,0 +1,29 @@
+[package]
+name = "claim-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+claim-domain.workspace = true
+agent-client-protocol.workspace = true
+tokio.workspace = true
+async-channel.workspace = true
+futures.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+image.workspace = true
+base64.workspace = true
+zip.workspace = true
+keyring.workspace = true
+directories.workspace = true
+shell-words.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

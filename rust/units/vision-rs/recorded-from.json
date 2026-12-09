@@ -1,0 +1,14 @@
+{
+  "unit": "backend/vision.py",
+  "files": 2,
+  "fingerprint": "78b360932555153c",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false
+  },
+  "cases": 285,
+  "cases_hash": "5a8cae23e6614da1",
+  "generated": 285,
+  "dropped": 0,
+  "inapplicable": 0
+}

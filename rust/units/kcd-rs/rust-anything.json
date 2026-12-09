@@ -1,0 +1,49 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/suapapa/ws_suapapa/insurance-claim_web",
+  "unit": "backend/kcd.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "kcd-rs",
+  "exports": [
+    {
+      "name": "resolve_disease_code",
+      "file": "backend/kcd.py",
+      "line": 352,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "format_diagnosis",
+      "file": "backend/kcd.py",
+      "line": 374,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

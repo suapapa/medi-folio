@@ -1,0 +1,9 @@
+{"fn": "extract_json", "args": ["{\"key\": \"value\"}"]}
+{"fn": "extract_json", "args": ["```json\n{\"groups\": [{\"patient\": \"홍길동\"}]}\n```"]}
+{"fn": "extract_json", "args": ["<think>\n사용자가 JSON을 요청했다.\n예시: {\"fake\": 123}\n</think>\n```json\n{\"patient\": \"김철수\", \"diagnosis\": \"요추 염좌\"}\n```"]}
+{"fn": "extract_json", "args": ["결과는 다음과 같습니다: {\"result\": \"ok\"} 참고하세요."]}
+{"fn": "extract_json", "args": ["[{\"a\": 1}, {\"b\": \"한글\"}]"]}
+{"fn": "extract_json", "args": ["```\n[1, 2, 3]\n```"]}
+{"fn": "extract_json", "args": ["not json at all"]}
+{"fn": "extract_json", "args": ["{broken: json}"]}
+{"fn": "extract_json", "args": [""]}

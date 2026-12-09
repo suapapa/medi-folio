@@ -1,0 +1,44 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/suapapa/ws_suapapa/insurance-claim_web",
+  "unit": "backend/vision.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "vision-rs",
+  "exports": [
+    {
+      "name": "extract_json",
+      "file": "backend/vision.py",
+      "line": 35,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "image_to_data_url",
+      "file": "backend/vision.py",
+      "line": 22,
+      "reason": "file I/O + Pillow/HEIF handled in claim-core"
+    },
+    {
+      "name": "ask_vision",
+      "file": "backend/vision.py",
+      "line": 51,
+      "reason": "network client handled in claim-core"
+    }
+  ],
+  "end_state": "scaffold"
+}

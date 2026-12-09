@@ -1,0 +1,285 @@
+{"fn": "extract_json", "args": ["trailing../x/**/*.json"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["key_name-1"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hello worldabc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["﻿bom"], "error": "JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["straße"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["{name} has {count} items"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["ab"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ünïcödé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hello"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["abc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["emoji 👍🏽 mix"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["src/a/b.ts"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b😀c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["HELLO"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["trailing."], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["é"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["Hello World"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a.b.c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["İstanbul"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["  padded  "], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["﻿bom:"], "error": "JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["{name} has {count} itemsünïcödé"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["😀ab"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [".leading﻿bom"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b😀c  padded  "], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hello world"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["abline1\nline2"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [""], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["tab\tseparatedabc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [".leading"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["日本語のテキスト"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["tab\tseparated"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ünïcödé.leading"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["straßeünïcödé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["tab\tseparatedemoji 👍🏽 mix"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["aΣΊΣΥΦΟΣ"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["./x/**/*.json"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a.b.ctab\tseparated"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["İstanbul日本語のテキスト"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["line1\nline2"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["{name} has {count} itemshello"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["src/a/b.tsHELLO"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["😀"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["abchello"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["éHello World"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a:b:cemoji 👍🏽 mix"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ΣΊΣΥΦΟΣHello World"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["  padded  Hello World"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["emoji 👍🏽 mix﻿bom"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ΣΊΣΥΦΟΣ"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["😀key_name-1"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["key_name-1hello"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["Hello WorldHello World"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a:b:c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["line1\nline2HELLO"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["line1\nline2ns:key.path"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ns:key.pathİstanbul"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["straßeHELLO"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ns:key.path"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [":ns:key.path"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [":"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hellohello world"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["./x/**/*.json﻿bom"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a..b"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["HELLOa😀b😀c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["./x/**/*.jsonΣΊΣΥΦΟΣ"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["src/a/b.tsa.b.c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["éabc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["emoji 👍🏽 mixline1\nline2"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["./x/**/*.jsonİstanbul"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hello worldtab\tseparated"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["src/a/b.tsabc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ns:key.pathhello"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["﻿bom{name} has {count} items"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["aa😀b😀c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["line1\nline2Hello World"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["line1\nline2a😀b😀c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b😀c﻿bom"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b😀chello world"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["trailing.trailing."], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["HELLOhello"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["abns:key.path"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hello worldns:key.path"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["日本語のテキストünïcödé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["tab\tseparated.leading"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["emoji 👍🏽 mixa"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["aHello World"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["tab\tseparated日本語のテキスト"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["key_name-1﻿bom"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["./x/**/*.json:"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["abcline1\nline2"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["İstanbulİstanbul"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["😀😀"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a:b:ca😀b😀c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["straße日本語のテキスト"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["日本語のテキストns:key.path"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b😀cns:key.path"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ab﻿bom"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["日本語のテキストsrc/a/b.ts"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a:b:ctab\tseparated"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["src/a/b.tssrc/a/b.ts"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [":a"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["./x/**/*.jsonHELLO"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b😀c{name} has {count} items"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["﻿boma..b"], "error": "JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a﻿bom"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["😀﻿bom"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["  padded  a.b.c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["trailing.a.b.c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ΣΊΣΥΦΟΣkey_name-1"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["abckey_name-1"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["emoji 👍🏽 mixabc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["::"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ΣΊΣΥΦΟΣhello world"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["  padded  ΣΊΣΥΦΟΣ"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["abHello World"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["İstanbulabc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["Hello Worlda:b:c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["😀tab\tseparated"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["éHELLO"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["éa😀b😀c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a..bline1\nline2"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["{name} has {count} items./x/**/*.json"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["  padded  ﻿bom"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["{name} has {count} itemsa.b.c"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["{name} has {count} itemsa..b"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["😀straße"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["./x/**/*.jsonhello world"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["İstanbul  padded  "], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ΣΊΣΥΦΟΣİstanbul"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["HELLO.leading"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["key_name-1abc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["😀:"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["HELLOa..b"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a.b.ca..b"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ns:key.pathhello world"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["trailing.ünïcödé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["./x/**/*.jsonsrc/a/b.ts"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["trailing.😀"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ns:key.pathab"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["{name} has {count} items日本語のテキスト"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["src/a/b.tsünïcödé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a..b日本語のテキスト"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["tab\tseparatedns:key.path"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["trailing.a:b:c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["İstanbul:"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["Hello Worlda"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ünïcödéa:b:c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["Hello Worldline1\nline2"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["Hello Worldemoji 👍🏽 mix"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["😀a:b:c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hellosrc/a/b.ts"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["﻿bomtrailing."], "error": "JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["日本語のテキストHELLO"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hello worlda"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hello worldé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ns:key.patha.b.c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b😀cHello World"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a:b:cstraße"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a..btab\tseparated"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["./x/**/*.jsona"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["src/a/b.tsa:b:c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [":İstanbul"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["emoji 👍🏽 mixsrc/a/b.ts"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ünïcödéİstanbul"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ésrc/a/b.ts"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["hello日本語のテキスト"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b😀cstraße"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["İstanbultrailing."], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ab😀"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["😀{name} has {count} items"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["abc{name} has {count} items"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": ["src/a/b.tshello"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["HELLOünïcödé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["tab\tseparatedünïcödé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [".leadingünïcödé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ababc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a.b.cstraße"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["src/a/b.tsé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a..bkey_name-1"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a.b.cHELLO"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ünïcödé./x/**/*.json"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [".leadinga:b:c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [":ünïcödé"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [".leadingİstanbul"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["straßeline1\nline2"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["line1\nline2.leading"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a日本語のテキスト"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["é日本語のテキスト"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["  padded  日本語のテキスト"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["İstanbulΣΊΣΥΦΟΣ"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["emoji 👍🏽 mixab"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [".leading./x/**/*.json"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["astraße"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b😀ca"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["emoji 👍🏽 mixemoji 👍🏽 mix"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["abca:b:c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [":a😀b😀c"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": [".leadingtrailing."], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["héllo wörld"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["👍🏽 thumbs"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["日本語"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ılık ırmak"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["👨‍👩‍👧 family"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a b"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a😀b"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a²b x½ y①"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["aⅠb Ⅻ"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a𐐀b 𝐀bc"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["कि ٣٤"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["Iı İi"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["K K k"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ſ s S"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["x‍y 👨‍👩‍👧"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["a b c　d"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["١٢٣ ٤٥"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["𝟘𝟙 ²³"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["snake_case foo-bar o'neil"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ǅungla Ǆ"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["one\r\ntwo threefour"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["café café"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["ΣΑΣ σας ς"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["{\"key\": \"value\"}"], "ok": {"key": "value"}, "post": true}
+{"fn": "extract_json", "args": ["```json\n{\"groups\": [{\"patient\": \"홍길동\"}]}\n```"], "ok": {"groups": [{"patient": "홍길동"}]}, "post": true}
+{"fn": "extract_json", "args": ["<think>\n사용자가 JSON을 요청했다.\n예시: {\"fake\": 123}\n</think>\n```json\n{\"patient\": \"김철수\", \"diagnosis\": \"요추 염좌\"}\n```"], "ok": {"patient": "김철수", "diagnosis": "요추 염좌"}, "post": true}
+{"fn": "extract_json", "args": ["결과는 다음과 같습니다: {\"result\": \"ok\"} 참고하세요."], "ok": {"result": "ok"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\": 1}, {\"b\": \"한글\"}]"], "ok": [{"a": 1}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["```\n[1, 2, 3]\n```"], "ok": [1, 2, 3], "post": true}
+{"fn": "extract_json", "args": ["not json at all"], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["{broken: json}"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "extract_json", "args": [""], "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)", "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"héllo wörld\"}"], "ok": {"key": "héllo wörld"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":-7},{\"b\":\"한글\"}]"], "ok": [{"a": -7}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"👍🏽 thumbs\"}"], "ok": {"key": "👍🏽 thumbs"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"héllo wörld\"}]"], "ok": [{"a": 1}, {"b": "héllo wörld"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"日本語\"}"], "ok": {"key": "日本語"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":-1},{\"b\":\"한글\"}]"], "ok": [{"a": -1}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"\"}"], "ok": {"key": ""}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"👍🏽 thumbs\"}]"], "ok": [{"a": 1}, {"b": "👍🏽 thumbs"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"é\"}"], "ok": {"key": "é"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":0},{\"b\":\"한글\"}]"], "ok": [{"a": 0}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"İstanbul\"}"], "ok": {"key": "İstanbul"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"日本語\"}]"], "ok": [{"a": 1}, {"b": "日本語"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"straße\"}"], "ok": {"key": "straße"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":2147483648},{\"b\":\"한글\"}]"], "ok": [{"a": 2147483648}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"ılık ırmak\"}"], "ok": {"key": "ılık ırmak"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"\"}]"], "ok": [{"a": 1}, {"b": ""}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"👨‍👩‍👧 family\"}"], "ok": {"key": "👨‍👩‍👧 family"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":-2147483649},{\"b\":\"한글\"}]"], "ok": [{"a": -2147483649}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"a b\"}"], "ok": {"key": "a b"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"é\"}]"], "ok": [{"a": 1}, {"b": "é"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"ΣΊΣΥΦΟΣ\"}"], "ok": {"key": "ΣΊΣΥΦΟΣ"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":9007199254740993},{\"b\":\"한글\"}]"], "ok": [{"a": {"$int": "9007199254740993"}}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"a😀b\"}"], "ok": {"key": "a😀b"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"İstanbul\"}]"], "ok": [{"a": 1}, {"b": "İstanbul"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"﻿bom\"}"], "ok": {"key": "﻿bom"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":9223372036854775807},{\"b\":\"한글\"}]"], "ok": [{"a": {"$int": "9223372036854775807"}}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"a²b x½ y①\"}"], "ok": {"key": "a²b x½ y①"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"straße\"}]"], "ok": [{"a": 1}, {"b": "straße"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"aⅠb Ⅻ\"}"], "ok": {"key": "aⅠb Ⅻ"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":-9223372036854775808},{\"b\":\"한글\"}]"], "ok": [{"a": {"$int": "-9223372036854775808"}}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"a𐐀b 𝐀bc\"}"], "ok": {"key": "a𐐀b 𝐀bc"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"ılık ırmak\"}]"], "ok": [{"a": 1}, {"b": "ılık ırmak"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":\"कि ٣٤\"}"], "ok": {"key": "कि ٣٤"}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":-7.5},{\"b\":\"한글\"}]"], "ok": [{"a": -7.5}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["{\"key\":null}"], "ok": {"key": null}, "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"👨‍👩‍👧 family\"}]"], "ok": [{"a": 1}, {"b": "👨‍👩‍👧 family"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":0.1},{\"b\":\"한글\"}]"], "ok": [{"a": 0.1}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"a b\"}]"], "ok": [{"a": 1}, {"b": "a b"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":0.30000000000000004},{\"b\":\"한글\"}]"], "ok": [{"a": 0.30000000000000004}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"ΣΊΣΥΦΟΣ\"}]"], "ok": [{"a": 1}, {"b": "ΣΊΣΥΦΟΣ"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1e+21},{\"b\":\"한글\"}]"], "ok": [{"a": {"$float": "1e+21"}}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"a😀b\"}]"], "ok": [{"a": 1}, {"b": "a😀b"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1e-7},{\"b\":\"한글\"}]"], "ok": [{"a": 1e-07}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"﻿bom\"}]"], "ok": [{"a": 1}, {"b": "﻿bom"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":5e-324},{\"b\":\"한글\"}]"], "ok": [{"a": 5e-324}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"a²b x½ y①\"}]"], "ok": [{"a": 1}, {"b": "a²b x½ y①"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1.7976931348623157e+308},{\"b\":\"한글\"}]"], "ok": [{"a": {"$float": "1.7976931348623157e+308"}}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"aⅠb Ⅻ\"}]"], "ok": [{"a": 1}, {"b": "aⅠb Ⅻ"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":9007199254740992.0},{\"b\":\"한글\"}]"], "ok": [{"a": {"$float": "9007199254740992.0"}}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"a𐐀b 𝐀bc\"}]"], "ok": [{"a": 1}, {"b": "a𐐀b 𝐀bc"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":null},{\"b\":\"한글\"}]"], "ok": [{"a": null}, {"b": "한글"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":\"कि ٣٤\"}]"], "ok": [{"a": 1}, {"b": "कि ٣٤"}], "post": true}
+{"fn": "extract_json", "args": ["[{\"a\":1},{\"b\":null}]"], "ok": [{"a": 1}, {"b": null}], "post": true}

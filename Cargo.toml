@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/claim-domain",
+    "crates/claim-core",
+    "crates/claim-app",
+]
+exclude = [
+    "rust/units/kcd-rs",
+    "rust/units/vision-rs",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+claim-domain = { path = "crates/claim-domain" }
+claim-core = { path = "crates/claim-core" }
+
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+regex = "1"
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "sync", "time", "fs", "io-util", "process"] }
+async-channel = "2"
+futures = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+agent-client-protocol = { version = "5.6.1", features = ["process", "stdio"] }
+image = "0.25"
+base64 = "0.22"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+keyring = "4"
+directories = "6"
+shell-words = "1.1"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["clock", "std", "serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+gpui-kit = "0.12.0"
+rfd = "0.18"
+open = "5"
+
+[workspace.lints.rust]
+future_incompatible = "warn"
+nonstandard_style = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+redundant_clone = "warn"
+manual_ok_or = "warn"
+map_unwrap_or = "warn"
+dbg_macro = "deny"
+todo = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
