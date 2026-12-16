@@ -27,14 +27,6 @@ Homebrew 6+는 비공식 탭의 Ruby 코드를 평가하기 전에 [tap trust](h
 brew install --cask suapapa/tools/medi-folio
 ```
 
-탭을 먼저 추가해 설치하는 경우:
-
-```sh
-brew tap suapapa/tools
-brew trust --cask suapapa/tools/medi-folio
-brew install --cask medi-folio
-```
-
 업데이트:
 
 ```sh
