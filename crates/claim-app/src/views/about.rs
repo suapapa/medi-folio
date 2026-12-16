@@ -48,10 +48,9 @@ pub fn render_about(state_entity: &Entity<AppState>, cx: &mut App) -> impl IntoE
                                             .font_weight(FontWeight::BOLD)
                                             .child("MediFolio"),
                                     )
-                                    .child(Tag::primary().small().child(format!(
-                                        "v{}",
-                                        env!("MEDI_FOLIO_GIT_VERSION")
-                                    )))
+                                    .child(Tag::primary().small().child(
+                                        env!("MEDI_FOLIO_GIT_VERSION").to_string(),
+                                    ))
                                     .child(Tag::secondary().outline().small().child("MIT License")),
                             )
                             .child(muted_label(

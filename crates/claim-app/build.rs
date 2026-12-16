@@ -12,14 +12,16 @@ fn main() {
 }
 
 fn resolve_git_version() -> String {
-    let base = exact_tag()
-        .or_else(short_hash)
-        .unwrap_or_else(|| std::env::var("CARGO_PKG_VERSION").unwrap_or_else(|_| "0.1.0".into()));
+    let pkg_version = std::env::var("CARGO_PKG_VERSION").unwrap_or_else(|_| "0.1.0".into());
+    let base = exact_tag().map_or(pkg_version, |tag| tag.trim_start_matches('v').to_string());
 
     if is_dirty() {
-        format!("{base}+dirty")
+        match short_hash() {
+            Some(sha) => format!("v{base}+dirty{{{sha}}}"),
+            None => format!("v{base}+dirty"),
+        }
     } else {
-        base
+        format!("v{base}")
     }
 }
 

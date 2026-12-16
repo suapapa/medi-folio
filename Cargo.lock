@@ -1024,7 +1024,7 @@ dependencies = [
 
 [[package]]
 name = "claim-app"
-version = "0.1.1"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "async-channel",
@@ -1041,7 +1041,7 @@ dependencies = [
 
 [[package]]
 name = "claim-core"
-version = "0.1.1"
+version = "0.1.3"
 dependencies = [
  "agent-client-protocol",
  "async-channel",
@@ -1066,7 +1066,7 @@ dependencies = [
 
 [[package]]
 name = "claim-domain"
-version = "0.1.1"
+version = "0.1.3"
 dependencies = [
  "regex",
  "serde",
