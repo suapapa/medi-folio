@@ -1,7 +1,7 @@
 //! `ClaimEngine`: owns the 4-thread Tokio runtime, local vault, Keychain credentials,
 //! and asynchronous classification + extraction pipeline.
 
-use crate::acp_vision::{ask_vision_acp, test_acp_handshake};
+use crate::acp_vision::{AcpVisionSession, test_acp_handshake};
 use crate::config::{
     AcpConnectionSettings, AiTransportMode, AppConfig, AppPaths, OpenAiVisionSettings,
     load_config_or_default, save_config,
@@ -40,7 +40,12 @@ impl ClaimEngine {
         let paths = AppPaths::resolve()?;
         let config = load_config_or_default(&paths.config_file);
         let data_dir = paths.active_data_dir(&config);
-        VaultStorage::new(data_dir).ensure_dirs()?;
+        let vault = VaultStorage::new(data_dir);
+        vault.ensure_dirs()?;
+        let recovered = vault.recover_interrupted_jobs();
+        if recovered > 0 {
+            tracing::info!("recovered {recovered} interrupted job(s) from previous run");
+        }
 
         let runtime = tokio::runtime::Builder::new_multi_thread()
             .worker_threads(4)
@@ -293,19 +298,33 @@ impl ClaimEngine {
         prompt: &str,
         image_paths: &[PathBuf],
         start_index: usize,
+        acp_session: &mut Option<AcpVisionSession>,
     ) -> Result<Value, CoreError> {
         let cfg = self.get_config();
         match cfg.ai_transport {
             AiTransportMode::AcpStdio => {
-                let tx = self.events_tx.clone();
-                let jid = job_id.to_string();
-                let log_cb = Arc::new(move |line: String| {
-                    let _ = tx.send_blocking(CoreEvent::JobActivityLog {
-                        job_id: jid.clone(),
-                        line,
+                if acp_session.is_none() {
+                    let tx = self.events_tx.clone();
+                    let jid = job_id.to_string();
+                    let log_cb = Arc::new(move |line: String| {
+                        let _ = tx.send_blocking(CoreEvent::JobActivityLog {
+                            job_id: jid.clone(),
+                            line,
+                        });
                     });
-                });
-                ask_vision_acp(&cfg.acp, job_dir, prompt, image_paths, start_index, log_cb).await
+                    let session = AcpVisionSession::connect(&cfg.acp, job_dir, log_cb).await?;
+                    *acp_session = Some(session);
+                }
+                let res = if let Some(session) = acp_session.as_ref() {
+                    session.ask(prompt, image_paths, start_index).await
+                } else {
+                    Err(CoreError::Acp("ACP 세션을 초기화하지 못했습니다.".into()))
+                };
+                if res.is_err() {
+                    // Drop potentially dead/wedged session so a later call can reconnect.
+                    *acp_session = None;
+                }
+                res
             }
             AiTransportMode::OpenAiHttp => {
                 let key = self.credentials.get_openai_api_key();
@@ -348,6 +367,7 @@ impl ClaimEngine {
         let max_per_call = self.get_config().max_images_per_call.max(1);
         let total = paths.len();
         let mut chunk_groups: Vec<ClassifyGroup> = Vec::new();
+        let mut acp_session: Option<AcpVisionSession> = None;
 
         for (chunk_idx, chunk) in paths.chunks(max_per_call).enumerate() {
             if self.is_deleted(job_id) {
@@ -371,7 +391,14 @@ impl ClaimEngine {
                 .collect();
             let prompt = build_classify_prompt(&filenames, offset);
             match self
-                .ask_vision(job_id, &job_dir, &prompt, chunk, offset + 1)
+                .ask_vision(
+                    job_id,
+                    &job_dir,
+                    &prompt,
+                    chunk,
+                    offset + 1,
+                    &mut acp_session,
+                )
                 .await
             {
                 Ok(raw) => match normalize_classify_chunk(&raw, chunk.len(), offset) {
@@ -444,7 +471,14 @@ impl ClaimEngine {
                 let prompt = build_extract_prompt(group);
                 let slice_len = claim_images.len().min(max_per_call);
                 match self
-                    .ask_vision(job_id, &job_dir, &prompt, &claim_images[..slice_len], 1)
+                    .ask_vision(
+                        job_id,
+                        &job_dir,
+                        &prompt,
+                        &claim_images[..slice_len],
+                        1,
+                        &mut acp_session,
+                    )
                     .await
                 {
                     Ok(raw) if raw.is_object() => sanitize_extraction(&raw, group),

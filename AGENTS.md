@@ -53,6 +53,7 @@ Run `make check && make test && cargo run -p claim-app -- --self-test` before fi
 - **Config Compatibility**: Always add `#[serde(default)]` to persisted config structs and fields (`AppConfig`, `ClaimSummaryMeta`, `Job`).
 - **Unicode / UTF-8 Safety**: Korean text is first-class. Never slice arbitrary strings by byte index; use `.chars()` for truncation and masking.
 - **Executor Boundaries**: `ClaimEngine` owns a 4-worker Tokio runtime and communicates with GPUI via `async_channel::Sender<CoreEvent>` / `Receiver<CoreEvent>`. Never run Tokio on the GPUI main thread or block UI click handlers with sync `rfd::FileDialog`.
+- **Version Bump & Tagging**: When asked to bump the version, determine the next version from the latest Git tag (`v*`), update `version` in root `Cargo.toml` (`[workspace.package]`), commit the change, and create a new Git tag (`v<version>`) on that commit.
 
 ## Documentation Index (`docs/`)
 

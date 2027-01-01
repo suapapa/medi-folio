@@ -28,13 +28,21 @@ impl Drop for TempFileGuard {
     }
 }
 
-/// Decode an image from disk and apply EXIF orientation.
-/// On macOS, `.heic`/`.heif` are converted to a temporary JPEG via `/usr/bin/sips`.
-pub fn decode_image_oriented(src: &Path) -> Result<DynamicImage, CoreError> {
-    if is_heic_path(src) {
-        return decode_heic_via_sips(src);
-    }
+/// Read the EXIF orientation metadata of an image file without decoding pixels.
+fn read_image_orientation(src: &Path) -> Orientation {
+    let Ok(reader) = ImageReader::open(src) else {
+        return Orientation::NoTransforms;
+    };
+    let Ok(reader) = reader.with_guessed_format() else {
+        return Orientation::NoTransforms;
+    };
+    let Ok(mut decoder) = reader.into_decoder() else {
+        return Orientation::NoTransforms;
+    };
+    decoder.orientation().unwrap_or(Orientation::NoTransforms)
+}
 
+fn decode_raster_oriented(src: &Path) -> Result<DynamicImage, CoreError> {
     let reader = ImageReader::open(src)?.with_guessed_format().map_err(|e| {
         CoreError::Imaging(format!("이미지 포맷 판별 실패 ({}): {e}", src.display()))
     })?;
@@ -46,6 +54,16 @@ pub fn decode_image_oriented(src: &Path) -> Result<DynamicImage, CoreError> {
         .map_err(|e| CoreError::Imaging(format!("이미지 디코딩 실패 ({}): {e}", src.display())))?;
     img.apply_orientation(orientation);
     Ok(img)
+}
+
+/// Decode an image from disk and apply EXIF orientation.
+/// On macOS, `.heic`/`.heif` are converted to a temporary JPEG via `/usr/bin/sips`.
+pub fn decode_image_oriented(src: &Path) -> Result<DynamicImage, CoreError> {
+    if is_heic_path(src) {
+        return decode_heic_via_sips(src);
+    }
+
+    decode_raster_oriented(src)
 }
 
 #[cfg(target_os = "macos")]
@@ -70,9 +88,8 @@ fn decode_heic_via_sips(src: &Path) -> Result<DynamicImage, CoreError> {
         )));
     }
 
-    let bytes = fs::read(&tmp_path)?;
-    image::load_from_memory(&bytes)
-        .map_err(|e| CoreError::Imaging(format!("HEIC JPEG 디코딩 실패: {e}")))
+    // `sips` preserves EXIF orientation tags in the output JPEG; apply them when decoding.
+    decode_raster_oriented(&tmp_path)
 }
 
 #[cfg(not(target_os = "macos"))]
@@ -164,25 +181,29 @@ pub fn create_thumbnail(src: &Path, cache_dir: Option<&Path>) -> Result<PathBuf,
     Ok(dest)
 }
 
-/// Return a GPUI-renderable preview image path (`src` directly for JPG/PNG/WebP/BMP,
-/// or cached JPEG conversion under `.previews/` for HEIC/HEIF/TIFF).
+/// Return a GPUI-renderable preview image path (`src` directly for unrotated
+/// JPG/PNG/WebP/BMP, or cached EXIF-oriented JPEG under `.previews/` for HEIC/HEIF/TIFF
+/// and images carrying a non-identity EXIF orientation tag).
 pub fn ensure_preview_image(src: &Path) -> Result<PathBuf, CoreError> {
     let ext = src
         .extension()
         .and_then(|e| e.to_str())
         .map_or_default(|s| s.to_ascii_lowercase());
-    if matches!(ext.as_str(), "jpg" | "jpeg" | "png" | "webp" | "bmp") {
-        return Ok(src.to_path_buf());
-    }
     let parent = src.parent().unwrap_or_else(|| Path::new("."));
     let file_name = src
         .file_name()
         .and_then(|n| n.to_str())
         .unwrap_or("preview");
     let preview = parent.join(".previews").join(format!("{file_name}.jpg"));
-    if !preview.is_file() {
-        convert_to_jpeg(src, &preview, EXPORT_JPEG_QUALITY)?;
+    if preview.is_file() {
+        return Ok(preview);
     }
+    if matches!(ext.as_str(), "jpg" | "jpeg" | "png" | "webp" | "bmp")
+        && read_image_orientation(src) == Orientation::NoTransforms
+    {
+        return Ok(src.to_path_buf());
+    }
+    convert_to_jpeg(src, &preview, EXPORT_JPEG_QUALITY)?;
     Ok(preview)
 }
 

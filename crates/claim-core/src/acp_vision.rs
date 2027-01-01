@@ -272,6 +272,412 @@ impl Drop for StagingCleanup {
     }
 }
 
+struct AcpPromptJob {
+    prompt_text: String,
+    image_paths: Vec<PathBuf>,
+    start_index: usize,
+    reply_tx: tokio::sync::oneshot::Sender<Result<Value, CoreError>>,
+}
+
+/// Persistent single-session ACP stdio connection reused across all prompts in one job.
+///
+/// Dropping this handle closes the request channel and shuts down the agent process.
+pub struct AcpVisionSession {
+    req_tx: tokio::sync::mpsc::Sender<AcpPromptJob>,
+    timeout_secs: u64,
+}
+
+impl AcpVisionSession {
+    /// Spawn the configured ACP agent, perform `initialize`, `session/new`, and model selection
+    /// once, then serve sequential prompts on the same session.
+    pub async fn connect(
+        settings: &AcpConnectionSettings,
+        job_dir: &Path,
+        log_cb: Arc<dyn Fn(String) + Send + Sync>,
+    ) -> Result<Self, CoreError> {
+        let canonical_root = fs::canonicalize(job_dir).unwrap_or_else(|_| job_dir.to_path_buf());
+        let cwd = canonical_root.clone();
+
+        let cb_dbg = Arc::clone(&log_cb);
+        let agent = build_acp_agent(
+            settings,
+            Some(move |msg: String| {
+                cb_dbg(msg);
+            }),
+        )?;
+
+        let text_acc = Arc::new(Mutex::new(String::new()));
+        let text_acc_notif = Arc::clone(&text_acc);
+        let text_acc_loop = Arc::clone(&text_acc);
+        let cb_notif = Arc::clone(&log_cb);
+        let cb_perm = Arc::clone(&log_cb);
+        let cb_read = Arc::clone(&log_cb);
+        let cb_write = Arc::clone(&log_cb);
+        let cb_model = Arc::clone(&log_cb);
+
+        let root_read = canonical_root.clone();
+        let root_stage = canonical_root;
+        let selected_model = settings
+            .selected_model
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_string);
+        let timeout_secs = settings.timeout_secs.max(30);
+
+        let (req_tx, mut req_rx) = tokio::sync::mpsc::channel::<AcpPromptJob>(1);
+        let (ready_tx, ready_rx) = tokio::sync::oneshot::channel::<Result<(), CoreError>>();
+
+        tokio::spawn(async move {
+            let ready_tx = Arc::new(Mutex::new(Some(ready_tx)));
+            let ready_tx_inner = Arc::clone(&ready_tx);
+            let cb_session = Arc::clone(&cb_model);
+            let fut = Client
+                .v1()
+                .name("medi-folio")
+                .on_receive_notification(
+                    async move |notif: SessionNotification, _cx| {
+                        handle_session_update(notif.update, &text_acc_notif, &cb_notif);
+                        Ok(())
+                    },
+                    agent_client_protocol::on_receive_notification!(),
+                )
+                .on_receive_request(
+                    async move |req: RequestPermissionRequest, responder, _cx| {
+                        let title = req.tool_call.fields.title.clone().unwrap_or_default();
+                        let is_read_only = is_read_only_permission_title(&title);
+                        let preferred: &[PermissionOptionKind] = if is_read_only {
+                            &[
+                                PermissionOptionKind::AllowOnce,
+                                PermissionOptionKind::AllowAlways,
+                            ]
+                        } else {
+                            &[
+                                PermissionOptionKind::RejectOnce,
+                                PermissionOptionKind::RejectAlways,
+                            ]
+                        };
+                        let chosen = preferred.iter().find_map(|kind| {
+                            req.options
+                                .iter()
+                                .find(|opt| opt.kind == *kind)
+                                .map(|opt| opt.option_id.clone())
+                        });
+                        cb_perm(format!(
+                            "ACP 권한 요청: '{}' -> {}",
+                            title,
+                            if is_read_only {
+                                "읽기 허용"
+                            } else {
+                                "쓰기/실행 거부"
+                            }
+                        ));
+                        if let Some(opt_id) = chosen {
+                            responder.respond(RequestPermissionResponse::new(
+                                RequestPermissionOutcome::Selected(SelectedPermissionOutcome::new(
+                                    opt_id,
+                                )),
+                            ))
+                        } else {
+                            responder.respond(RequestPermissionResponse::new(
+                                RequestPermissionOutcome::Cancelled,
+                            ))
+                        }
+                    },
+                    agent_client_protocol::on_receive_request!(),
+                )
+                .on_receive_request(
+                    async move |req: ReadTextFileRequest, responder, _cx| {
+                        match read_guarded_file(&root_read, &req.path, req.line, req.limit) {
+                            Ok(content) => {
+                                cb_read(format!("ACP 읽기 허용: {}", req.path.display()));
+                                responder.respond(ReadTextFileResponse::new(content))
+                            }
+                            Err(err) => {
+                                cb_read(format!("ACP 읽기 차단: {} ({err})", req.path.display()));
+                                responder.respond_with_error(
+                                    agent_client_protocol::Error::internal_error().data(err),
+                                )
+                            }
+                        }
+                    },
+                    agent_client_protocol::on_receive_request!(),
+                )
+                .on_receive_request(
+                    async move |req: WriteTextFileRequest, responder, _cx| {
+                        let msg = format!(
+                            "Write denied: medi-folio runs ACP in read-only privacy mode ({})",
+                            req.path.display()
+                        );
+                        cb_write(msg.clone());
+                        responder.respond_with_error(
+                            agent_client_protocol::Error::internal_error().data(msg),
+                        )
+                    },
+                    agent_client_protocol::on_receive_request!(),
+                )
+                .connect_with(agent, async move |cx: ConnectionTo<Agent>| {
+                    let caps = ClientCapabilities::new().fs(FileSystemCapabilities::new()
+                        .read_text_file(true)
+                        .write_text_file(false));
+                    let init_req = InitializeRequest::new(ProtocolVersion::V1)
+                        .client_capabilities(caps)
+                        .client_info(Implementation::new(
+                            "medi-folio",
+                            env!("CARGO_PKG_VERSION"),
+                        ));
+                    let init_resp = cx.send_request(init_req).block_task().await?;
+                    let supports_image = init_resp.agent_capabilities.prompt_capabilities.image;
+
+                    let new_sess_req =
+                        UntypedMessage::new("session/new", json!({ "cwd": cwd, "mcpServers": [] }))?;
+                    let session_val = cx.send_request(new_sess_req).block_task().await?;
+                    let discovery = extract_session_models(&session_val);
+                    let raw_session_id = discovery.session_id.clone().ok_or_else(|| {
+                        agent_client_protocol::Error::internal_error()
+                            .data("ACP session/new response missing sessionId")
+                    })?;
+                    let session_id = SessionId::new(raw_session_id.clone());
+
+                    if let Some(ref model) = selected_model
+                        && discovery.current_model_id.as_deref() != Some(model.as_str())
+                    {
+                        cb_model(format!("ACP 모델 선택 적용: {model}"));
+                        match discovery.mechanism {
+                            ModelSwitchMechanism::ConfigOption => {
+                                if let Some(cfg_id) = discovery.model_config_id {
+                                    let _ = cx
+                                        .send_request(SetSessionConfigOptionRequest::new(
+                                            session_id.clone(),
+                                            cfg_id,
+                                            model.as_str(),
+                                        ))
+                                        .block_task()
+                                        .await;
+                                }
+                            }
+                            ModelSwitchMechanism::LegacySetModel => {
+                                if let Ok(req) = UntypedMessage::new(
+                                    "session/set_model",
+                                    json!({ "sessionId": session_id.0.as_ref(), "modelId": model }),
+                                ) {
+                                    let _ = cx.send_request(req).block_task().await;
+                                }
+                            }
+                            ModelSwitchMechanism::Unknown => {
+                                let cfg_ok = cx
+                                    .send_request(SetSessionConfigOptionRequest::new(
+                                        session_id.clone(),
+                                        "model",
+                                        model.as_str(),
+                                    ))
+                                    .block_task()
+                                    .await
+                                    .is_ok();
+                                if !cfg_ok
+                                    && let Ok(req) = UntypedMessage::new(
+                                        "session/set_model",
+                                        json!({ "sessionId": session_id.0.as_ref(), "modelId": model }),
+                                    )
+                                {
+                                    let _ = cx.send_request(req).block_task().await;
+                                }
+                            }
+                        }
+                    }
+
+                    cb_session(format!("ACP 세션 시작됨 ({raw_session_id})"));
+                    if let Ok(mut guard) = ready_tx_inner.lock()
+                        && let Some(tx) = guard.take()
+                    {
+                        let _ = tx.send(Ok(()));
+                    }
+
+                    while let Some(job) = req_rx.recv().await {
+                        let staging_dir = root_stage
+                            .join(format!(".acp_staging_{}", uuid::Uuid::new_v4().simple()));
+                        let _staging_guard = StagingCleanup(staging_dir.clone());
+
+                        let mut prepared_images: Vec<(usize, PathBuf, String, Vec<u8>)> =
+                            Vec::with_capacity(job.image_paths.len());
+                        let mut prep_err: Option<CoreError> = None;
+                        for (idx, path) in job.image_paths.iter().enumerate() {
+                            let num = job.start_index + idx;
+                            match image_to_jpeg_bytes(path, VISION_MAX_SIDE, VISION_QUALITY) {
+                                Ok(jpeg_bytes) => {
+                                    let b64 =
+                                        base64::engine::general_purpose::STANDARD.encode(&jpeg_bytes);
+                                    prepared_images.push((num, path.clone(), b64, jpeg_bytes));
+                                }
+                                Err(err) => {
+                                    prep_err = Some(err);
+                                    break;
+                                }
+                            }
+                        }
+                        if let Some(err) = prep_err {
+                            let _ = job.reply_tx.send(Err(err));
+                            continue;
+                        }
+
+                        match text_acc_loop.lock() {
+                            Ok(mut acc) => acc.clear(),
+                            Err(poisoned) => poisoned.into_inner().clear(),
+                        }
+
+                        let mut blocks: Vec<ContentBlock> = Vec::new();
+                        if supports_image {
+                            cb_model(format!(
+                                "ACP 이미지 블록 모드로 {}장 전송",
+                                prepared_images.len()
+                            ));
+                            blocks.push(ContentBlock::Text(TextContent::new(job.prompt_text)));
+                            for (num, _, b64, _) in &prepared_images {
+                                blocks.push(ContentBlock::Text(TextContent::new(format!(
+                                    "[사진 {num}]"
+                                ))));
+                                blocks.push(ContentBlock::Image(ImageContent::new(
+                                    b64.clone(),
+                                    "image/jpeg",
+                                )));
+                            }
+                        } else {
+                            cb_model(format!(
+                                "ACP 이미지 블록 미지원 에이전트 -> 읽기 전용 스테이징 경로로 {}장 전달",
+                                prepared_images.len()
+                            ));
+                            if let Err(e) = fs::create_dir_all(&staging_dir) {
+                                let _ = job.reply_tx.send(Err(CoreError::Acp(format!(
+                                    "staging dir error: {e}"
+                                ))));
+                                continue;
+                            }
+                            let mut text = job.prompt_text;
+                            text.push_str("\n\n첨부 이미지 파일 (읽기 전용으로 확인하세요):");
+                            let mut write_err = None;
+                            for (num, orig_path, _, jpeg_bytes) in &prepared_images {
+                                let staged = staging_dir.join(format!("photo_{num}.jpg"));
+                                if let Err(e) = fs::write(&staged, jpeg_bytes) {
+                                    write_err = Some(CoreError::Acp(format!(
+                                        "staging write error: {e}"
+                                    )));
+                                    break;
+                                }
+                                let orig_name = orig_path
+                                    .file_name()
+                                    .and_then(|n| n.to_str())
+                                    .unwrap_or("image");
+                                text.push_str(&format!(
+                                    "\n[사진 {num}] ({orig_name}): {}",
+                                    staged.display()
+                                ));
+                            }
+                            if let Some(err) = write_err {
+                                let _ = job.reply_tx.send(Err(err));
+                                continue;
+                            }
+                            blocks.push(ContentBlock::Text(TextContent::new(text)));
+                        }
+
+                        let prompt_res = tokio::time::timeout(
+                            Duration::from_secs(timeout_secs),
+                            cx.send_request(PromptRequest::new(session_id.clone(), blocks))
+                                .block_task(),
+                        )
+                        .await;
+
+                        match prompt_res {
+                            Ok(Ok(_)) => {
+                                let raw_text = match text_acc_loop.lock() {
+                                    Ok(guard) => guard.clone(),
+                                    Err(poisoned) => poisoned.into_inner().clone(),
+                                };
+                                let parsed = if raw_text.trim().is_empty() {
+                                    Err(CoreError::Acp(
+                                        "ACP 에이전트가 비어 있는 응답을 반환했습니다.".into(),
+                                    ))
+                                } else {
+                                    extract_json(&raw_text).map_err(CoreError::from)
+                                };
+                                let _ = job.reply_tx.send(parsed);
+                            }
+                            Ok(Err(e)) => {
+                                let _ = job
+                                    .reply_tx
+                                    .send(Err(CoreError::Acp(format!("ACP 프롬프트 실패: {e}"))));
+                                return Ok(());
+                            }
+                            Err(_) => {
+                                let _ = job.reply_tx.send(Err(CoreError::Acp(format!(
+                                    "ACP 응답 시간이 {timeout_secs}초를 초과했습니다."
+                                ))));
+                                return Ok(());
+                            }
+                        }
+                    }
+
+                    Ok(())
+                });
+
+            if let Err(e) = fut.await
+                && let Ok(mut guard) = ready_tx.lock()
+                && let Some(tx) = guard.take()
+            {
+                let _ = tx.send(Err(CoreError::Acp(format!("ACP 연결 실패: {e}"))));
+            }
+        });
+
+        match tokio::time::timeout(Duration::from_secs(timeout_secs), ready_rx).await {
+            Ok(Ok(Ok(()))) => Ok(Self {
+                req_tx,
+                timeout_secs,
+            }),
+            Ok(Ok(Err(e))) => Err(e),
+            Ok(Err(_)) => Err(CoreError::Acp(
+                "ACP 세션 초기화 중 연결이 종료되었습니다.".into(),
+            )),
+            Err(_) => Err(CoreError::Acp(format!(
+                "ACP 세션 초기화가 {timeout_secs}초 내에 완료되지 않았습니다."
+            ))),
+        }
+    }
+
+    /// Send a prompt + images on the already-open ACP session and parse the JSON response.
+    pub async fn ask(
+        &self,
+        prompt_text: &str,
+        image_paths: &[PathBuf],
+        start_index: usize,
+    ) -> Result<Value, CoreError> {
+        let (reply_tx, reply_rx) = tokio::sync::oneshot::channel();
+        self.req_tx
+            .send(AcpPromptJob {
+                prompt_text: prompt_text.to_string(),
+                image_paths: image_paths.to_vec(),
+                start_index,
+                reply_tx,
+            })
+            .await
+            .map_err(|_| CoreError::Acp("ACP 세션이 이미 종료되었습니다.".into()))?;
+
+        match tokio::time::timeout(
+            Duration::from_secs(self.timeout_secs.saturating_add(15)),
+            reply_rx,
+        )
+        .await
+        {
+            Ok(Ok(res)) => res,
+            Ok(Err(_)) => Err(CoreError::Acp(
+                "ACP 응답을 기다리는 중 세션이 종료되었습니다.".into(),
+            )),
+            Err(_) => Err(CoreError::Acp(format!(
+                "ACP 응답 시간이 {}초를 초과했습니다.",
+                self.timeout_secs
+            ))),
+        }
+    }
+}
+
 /// Send prompt + document images over ACP v1 stdio and parse the JSON response.
 pub async fn ask_vision_acp(
     settings: &AcpConnectionSettings,
@@ -281,269 +687,8 @@ pub async fn ask_vision_acp(
     start_index: usize,
     log_cb: Arc<dyn Fn(String) + Send + Sync>,
 ) -> Result<Value, CoreError> {
-    let canonical_root = fs::canonicalize(job_dir).unwrap_or_else(|_| job_dir.to_path_buf());
-    let cwd = canonical_root.clone();
-
-    let cb_dbg = Arc::clone(&log_cb);
-    let agent = build_acp_agent(
-        settings,
-        Some(move |msg: String| {
-            cb_dbg(msg);
-        }),
-    )?;
-
-    // Pre-encode resized JPEG payloads off the ACP callback before connecting.
-    let mut prepared_images: Vec<(usize, PathBuf, String, Vec<u8>)> =
-        Vec::with_capacity(image_paths.len());
-    for (idx, path) in image_paths.iter().enumerate() {
-        let num = start_index + idx;
-        let jpeg_bytes = image_to_jpeg_bytes(path, VISION_MAX_SIDE, VISION_QUALITY)?;
-        let b64 = base64::engine::general_purpose::STANDARD.encode(&jpeg_bytes);
-        prepared_images.push((num, path.clone(), b64, jpeg_bytes));
-    }
-
-    let text_acc = Arc::new(Mutex::new(String::new()));
-    let text_acc_notif = Arc::clone(&text_acc);
-    let cb_notif = Arc::clone(&log_cb);
-    let cb_perm = Arc::clone(&log_cb);
-    let cb_read = Arc::clone(&log_cb);
-    let cb_write = Arc::clone(&log_cb);
-    let cb_model = Arc::clone(&log_cb);
-
-    let root_read = canonical_root.clone();
-    let staging_dir =
-        canonical_root.join(format!(".acp_staging_{}", uuid::Uuid::new_v4().simple()));
-    let _staging_guard = StagingCleanup(staging_dir.clone());
-
-    let selected_model = settings
-        .selected_model
-        .as_deref()
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-        .map(str::to_string);
-    let prompt_owned = prompt_text.to_string();
-
-    let fut = Client
-        .v1()
-        .name("medi-folio")
-        .on_receive_notification(
-            async move |notif: SessionNotification, _cx| {
-                handle_session_update(notif.update, &text_acc_notif, &cb_notif);
-                Ok(())
-            },
-            agent_client_protocol::on_receive_notification!(),
-        )
-        .on_receive_request(
-            async move |req: RequestPermissionRequest, responder, _cx| {
-                let title = req.tool_call.fields.title.clone().unwrap_or_default();
-                let is_read_only = is_read_only_permission_title(&title);
-                let preferred: &[PermissionOptionKind] = if is_read_only {
-                    &[
-                        PermissionOptionKind::AllowOnce,
-                        PermissionOptionKind::AllowAlways,
-                    ]
-                } else {
-                    &[
-                        PermissionOptionKind::RejectOnce,
-                        PermissionOptionKind::RejectAlways,
-                    ]
-                };
-                let chosen = preferred.iter().find_map(|kind| {
-                    req.options
-                        .iter()
-                        .find(|opt| opt.kind == *kind)
-                        .map(|opt| opt.option_id.clone())
-                });
-                cb_perm(format!(
-                    "ACP 권한 요청: '{}' -> {}",
-                    title,
-                    if is_read_only {
-                        "읽기 허용"
-                    } else {
-                        "쓰기/실행 거부"
-                    }
-                ));
-                if let Some(opt_id) = chosen {
-                    responder.respond(RequestPermissionResponse::new(
-                        RequestPermissionOutcome::Selected(SelectedPermissionOutcome::new(opt_id)),
-                    ))
-                } else {
-                    responder.respond(RequestPermissionResponse::new(
-                        RequestPermissionOutcome::Cancelled,
-                    ))
-                }
-            },
-            agent_client_protocol::on_receive_request!(),
-        )
-        .on_receive_request(
-            async move |req: ReadTextFileRequest, responder, _cx| match read_guarded_file(
-                &root_read, &req.path, req.line, req.limit,
-            ) {
-                Ok(content) => {
-                    cb_read(format!("ACP 읽기 허용: {}", req.path.display()));
-                    responder.respond(ReadTextFileResponse::new(content))
-                }
-                Err(err) => {
-                    cb_read(format!("ACP 읽기 차단: {} ({err})", req.path.display()));
-                    responder.respond_with_error(
-                        agent_client_protocol::Error::internal_error().data(err),
-                    )
-                }
-            },
-            agent_client_protocol::on_receive_request!(),
-        )
-        .on_receive_request(
-            async move |req: WriteTextFileRequest, responder, _cx| {
-                let msg = format!(
-                    "Write denied: medi-folio runs ACP in read-only privacy mode ({})",
-                    req.path.display()
-                );
-                cb_write(msg.clone());
-                responder
-                    .respond_with_error(agent_client_protocol::Error::internal_error().data(msg))
-            },
-            agent_client_protocol::on_receive_request!(),
-        )
-        .connect_with(agent, async move |cx: ConnectionTo<Agent>| {
-            let caps = ClientCapabilities::new().fs(FileSystemCapabilities::new()
-                .read_text_file(true)
-                .write_text_file(false));
-            let init_req = InitializeRequest::new(ProtocolVersion::V1)
-                .client_capabilities(caps)
-                .client_info(Implementation::new("medi-folio", env!("CARGO_PKG_VERSION")));
-            let init_resp = cx.send_request(init_req).block_task().await?;
-            let supports_image = init_resp.agent_capabilities.prompt_capabilities.image;
-
-            let new_sess_req =
-                UntypedMessage::new("session/new", json!({ "cwd": cwd, "mcpServers": [] }))?;
-            let session_val = cx.send_request(new_sess_req).block_task().await?;
-            let discovery = extract_session_models(&session_val);
-            let raw_session_id = discovery.session_id.clone().ok_or_else(|| {
-                agent_client_protocol::Error::internal_error()
-                    .data("ACP session/new response missing sessionId")
-            })?;
-            let session_id = SessionId::new(raw_session_id);
-
-            if let Some(ref model) = selected_model
-                && discovery.current_model_id.as_deref() != Some(model.as_str())
-            {
-                cb_model(format!("ACP 모델 선택 적용: {model}"));
-                match discovery.mechanism {
-                    ModelSwitchMechanism::ConfigOption => {
-                        if let Some(cfg_id) = discovery.model_config_id {
-                            let _ = cx
-                                .send_request(SetSessionConfigOptionRequest::new(
-                                    session_id.clone(),
-                                    cfg_id,
-                                    model.as_str(),
-                                ))
-                                .block_task()
-                                .await;
-                        }
-                    }
-                    ModelSwitchMechanism::LegacySetModel => {
-                        if let Ok(req) = UntypedMessage::new(
-                            "session/set_model",
-                            json!({ "sessionId": session_id.0.as_ref(), "modelId": model }),
-                        ) {
-                            let _ = cx.send_request(req).block_task().await;
-                        }
-                    }
-                    ModelSwitchMechanism::Unknown => {
-                        let cfg_ok = cx
-                            .send_request(SetSessionConfigOptionRequest::new(
-                                session_id.clone(),
-                                "model",
-                                model.as_str(),
-                            ))
-                            .block_task()
-                            .await
-                            .is_ok();
-                        if !cfg_ok
-                            && let Ok(req) = UntypedMessage::new(
-                                "session/set_model",
-                                json!({ "sessionId": session_id.0.as_ref(), "modelId": model }),
-                            )
-                        {
-                            let _ = cx.send_request(req).block_task().await;
-                        }
-                    }
-                }
-            }
-
-            let mut blocks: Vec<ContentBlock> = Vec::new();
-            if supports_image {
-                cb_model(format!(
-                    "ACP 이미지 블록 모드로 {}장 전송",
-                    prepared_images.len()
-                ));
-                blocks.push(ContentBlock::Text(TextContent::new(prompt_owned)));
-                for (num, _, b64, _) in &prepared_images {
-                    blocks.push(ContentBlock::Text(TextContent::new(format!(
-                        "[사진 {num}]"
-                    ))));
-                    blocks.push(ContentBlock::Image(ImageContent::new(
-                        b64.clone(),
-                        "image/jpeg",
-                    )));
-                }
-            } else {
-                cb_model(format!(
-                    "ACP 이미지 블록 미지원 에이전트 -> 읽기 전용 스테이징 경로로 {}장 전달",
-                    prepared_images.len()
-                ));
-                fs::create_dir_all(&staging_dir).map_err(|e| {
-                    agent_client_protocol::Error::internal_error()
-                        .data(format!("staging dir error: {e}"))
-                })?;
-                let mut text = prompt_owned;
-                text.push_str("\n\n첨부 이미지 파일 (읽기 전용으로 확인하세요):");
-                for (num, orig_path, _, jpeg_bytes) in &prepared_images {
-                    let staged = staging_dir.join(format!("photo_{num}.jpg"));
-                    fs::write(&staged, jpeg_bytes).map_err(|e| {
-                        agent_client_protocol::Error::internal_error()
-                            .data(format!("staging write error: {e}"))
-                    })?;
-                    let orig_name = orig_path
-                        .file_name()
-                        .and_then(|n| n.to_str())
-                        .unwrap_or("image");
-                    text.push_str(&format!(
-                        "\n[사진 {num}] ({orig_name}): {}",
-                        staged.display()
-                    ));
-                }
-                blocks.push(ContentBlock::Text(TextContent::new(text)));
-            }
-
-            let _prompt_resp = cx
-                .send_request(PromptRequest::new(session_id, blocks))
-                .block_task()
-                .await?;
-            Ok(())
-        });
-
-    let timeout_secs = settings.timeout_secs.max(30);
-    match tokio::time::timeout(Duration::from_secs(timeout_secs), fut).await {
-        Ok(Ok(())) => {}
-        Ok(Err(e)) => return Err(CoreError::Acp(format!("ACP 프롬프트 실패: {e}"))),
-        Err(_) => {
-            return Err(CoreError::Acp(format!(
-                "ACP 응답 시간이 {timeout_secs}초를 초과했습니다."
-            )));
-        }
-    }
-
-    let raw_text = match text_acc.lock() {
-        Ok(guard) => guard.clone(),
-        Err(poisoned) => poisoned.into_inner().clone(),
-    };
-    if raw_text.trim().is_empty() {
-        return Err(CoreError::Acp(
-            "ACP 에이전트가 비어 있는 응답을 반환했습니다.".into(),
-        ));
-    }
-    Ok(extract_json(&raw_text)?)
+    let session = AcpVisionSession::connect(settings, job_dir, log_cb).await?;
+    session.ask(prompt_text, image_paths, start_index).await
 }
 
 fn handle_session_update(

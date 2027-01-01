@@ -12,6 +12,7 @@ use gpui_kit::component::alert::Alert;
 use gpui_kit::component::button::{Button, ButtonVariants as _};
 use gpui_kit::component::group_box::{GroupBox, GroupBoxVariants as _};
 use gpui_kit::component::input::{Input, InputState};
+use gpui_kit::component::progress::Progress;
 use gpui_kit::component::spinner::Spinner;
 use gpui_kit::component::tab::{Tab, TabBar};
 use gpui_kit::component::tag::Tag;
@@ -519,22 +520,41 @@ fn render_job_card(
                     } else if job.progress.is_empty() {
                         job.status.korean_label().to_string()
                     } else {
-                        format!("{} — {}", job.status.korean_label(), job.progress)
+                        job.progress.clone()
                     };
                     el.child(
-                        h_flex()
+                        v_flex()
                             .id(eid("job-prog", &job.id))
                             .gap_2()
-                            .items_center()
+                            .w_full()
                             .px_3()
                             .py_2()
                             .rounded(px(6.))
                             .bg(theme.secondary.opacity(0.45))
-                            .when(active, |row| row.child(Spinner::new().small()))
-                            .when(job.status == JobStatus::Done, |row| {
-                                row.child(IconName::CircleCheck)
-                            })
-                            .child(div().text_xs().font_weight(FontWeight::MEDIUM).child(msg)),
+                            .child(
+                                h_flex()
+                                    .gap_2()
+                                    .items_center()
+                                    .when(active, |row| row.child(Spinner::new().small()))
+                                    .when(job.status == JobStatus::Done, |row| {
+                                        row.child(IconName::CircleCheck)
+                                    })
+                                    .child(
+                                        div()
+                                            .text_xs()
+                                            .font_weight(FontWeight::MEDIUM)
+                                            .child(msg.clone()),
+                                    ),
+                            )
+                            .when(active, |box_el| {
+                                box_el.child(
+                                    Progress::new(eid("job-prog-bar", &job.id))
+                                        .xsmall()
+                                        .loading(true)
+                                        .w_full()
+                                        .accessibility_label(msg),
+                                )
+                            }),
                     )
                 })
                 // Live AI / ACP activity log

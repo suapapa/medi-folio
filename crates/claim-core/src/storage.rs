@@ -89,14 +89,46 @@ impl VaultStorage {
         if job.id.is_empty() {
             job.id = job_id.to_string();
         }
-        if job.status.is_active() {
-            job.status = JobStatus::Failed;
-            job.error =
-                Some("앱 재시작으로 중단되었습니다. 재시도하거나 다시 접수해 주세요.".into());
-            let _ = self.save_job(&job);
-        }
         self.enrich_job_claims(&mut job);
         Some(job)
+    }
+
+    /// Mark any in-flight jobs left on disk from a previous run as failed.
+    /// Must only be called once during startup before any new jobs are submitted.
+    pub fn recover_interrupted_jobs(&self) -> usize {
+        let mut recovered = 0usize;
+        let uploads = self.uploads_dir();
+        if let Ok(entries) = fs::read_dir(&uploads) {
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if !path.is_dir() {
+                    continue;
+                }
+                let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+                    continue;
+                };
+                let job_json = path.join("job.json");
+                let Ok(raw) = fs::read_to_string(&job_json) else {
+                    continue;
+                };
+                let Ok(mut job) = serde_json::from_str::<Job>(&raw) else {
+                    continue;
+                };
+                if job.id.is_empty() {
+                    job.id = name.to_string();
+                }
+                if job.status.is_active() {
+                    job.status = JobStatus::Failed;
+                    job.error = Some(
+                        "앱 재시작으로 중단되었습니다. 재시도하거나 다시 접수해 주세요.".into(),
+                    );
+                    if self.save_job(&job).is_ok() {
+                        recovered += 1;
+                    }
+                }
+            }
+        }
+        recovered
     }
 
     pub fn list_jobs(&self, deleted_jobs: &HashSet<String>) -> Vec<Job> {
@@ -698,6 +730,36 @@ mod tests {
         assert_eq!(deleted_count, 1);
         assert!(!cdir.exists());
         assert!(!vault.job_dir(&job.id).exists());
+
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn load_job_preserves_active_status_until_startup_recovery() {
+        let root = std::env::temp_dir().join(format!(
+            "ic_vault_recovery_test_{}",
+            uuid::Uuid::new_v4().simple()
+        ));
+        let src_dir = root.join("src");
+        fs::create_dir_all(&src_dir).unwrap();
+        let png_src = src_dir.join("doc1.png");
+        let rgba = RgbaImage::from_pixel(10, 10, image::Rgba([255, 255, 255, 255]));
+        DynamicImage::ImageRgba8(rgba).save(&png_src).unwrap();
+
+        let vault = VaultStorage::new(root.join("vault"));
+        let job = vault.ingest_local_files(&[png_src]).unwrap();
+        let deleted = HashSet::new();
+
+        // Reading a live queued job must not fail it.
+        let reloaded = vault.load_job(&job.id, &deleted).unwrap();
+        assert_eq!(reloaded.status, JobStatus::Queued);
+        assert!(reloaded.error.is_none());
+
+        // Startup recovery marks leftover active jobs as failed.
+        assert_eq!(vault.recover_interrupted_jobs(), 1);
+        let recovered = vault.load_job(&job.id, &deleted).unwrap();
+        assert_eq!(recovered.status, JobStatus::Failed);
+        assert!(recovered.error.is_some());
 
         let _ = fs::remove_dir_all(&root);
     }
